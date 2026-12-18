@@ -803,7 +803,7 @@ function sanitizeHistory(list,idMap){
     var meds={};
     if(h.medicoes&&typeof h.medicoes==="object")Object.keys(h.medicoes).slice(0,30).forEach(function(k){meds[sStr(k)]=sStr(h.medicoes[k])});
     return{eqId:idMap[String(h.eqId)],data:sDate(h.data),tipo:["Preventiva","Preditiva","Corretiva"].indexOf(h.tipo)>-1?h.tipo:"Preventiva",
-      tecnico:sStr(h.tecnico),os:sStr(h.os),acomp:sStr(h.acomp),
+      tecnico:sStr(h.tecnico),cpf:sStr(h.cpf),hora:sStr(h.hora),os:sStr(h.os),acomp:sStr(h.acomp),
       itens:Array.isArray(h.itens)?h.itens.slice(0,200).map(function(i){return{grupo:sStr(i&&i.grupo),item:sStr(i&&i.item),status:sStr(i&&i.status)}}):[],
       medicoes:meds,servicos:sStr(h.servicos),pendencias:sStr(h.pendencias),
       fotos:Array.isArray(h.fotos)?h.fotos.slice(0,30).map(function(p){return{name:sStr(p&&p.name),data:sImg(p&&p.data)}}).filter(function(p){return p.data}):[]};
