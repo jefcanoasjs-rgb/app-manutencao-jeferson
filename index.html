@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Manutenção AC">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Manutenção de ar-condicionado com QR Code: preventiva, preditiva, checklist, fotos, avisos e relatório.">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23075e75'/%3E%3Ctext x='96' y='122' font-size='92' text-anchor='middle'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
@@ -127,7 +128,7 @@ img{max-width:100%}
     <div class="stats">
       <div class="stat"><b id="stTotal">0</b><span>equipamentos</span></div>
       <div class="stat"><b id="stBad">0</b><span>vencidas</span></div>
-      <div class="stat"><b id="stWarn">0</b><span>vencendo em 7 dias</span></div>
+      <div class="stat"><b id="stWarn">0</b><span>vencendo em 30 dias</span></div>
       <div class="stat"><b id="stOk">0</b><span>em dia</span></div>
     </div>
   </div>
@@ -146,8 +147,21 @@ img{max-width:100%}
 <!-- PAINEL -->
 <section id="view-painel" class="view active">
   <div class="card">
+    <h2>🔎 Buscar aparelho pelo código — sem QR</h2>
+    <p class="lead">Digite o código/TAG do aparelho (ex.: AC-001) e gere o checklist da nova visita sem escanear o QR Code.</p>
+    <div class="toolbar">
+      <input id="buscaCodigo" type="search" list="codigosAparelhos" placeholder="Digite o código do aparelho" aria-label="Código do aparelho" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();buscarPorCodigo('buscaCodigo','buscaCodigoResultado')}">
+      <datalist id="codigosAparelhos"></datalist>
+      <button class="btn accent" type="button" onclick="buscarPorCodigo('buscaCodigo','buscaCodigoResultado')">Buscar e gerar checklist</button>
+    </div>
+    <div id="buscaCodigoResultado" role="status" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
     <h2>Avisos de manutenção</h2>
-    <p class="lead">O aviso é calculado pela última manutenção + a periodicidade definida para cada equipamento. Vermelho = vencida. Amarelo = vence nos próximos 7 dias.</p>
+    <p class="lead">O aviso é calculado pela última manutenção + a periodicidade definida para cada equipamento. Vermelho = vencida. Amarelo = próxima visita vence nos próximos <strong>30 dias</strong>. Ative as notificações para o aviso aparecer na tela do celular 30 dias antes (e de novo faltando 7 e 1 dia).</p>
+    <div class="actions" style="margin:10px 0"><button class="btn accent" id="btnNotif" type="button" onclick="ativarNotificacoes()">🔔 Ativar notificações no celular</button></div>
+    <p class="meta" id="notifStatus" role="status"></p>
     <div id="alerts"></div>
   </div>
 
@@ -183,8 +197,8 @@ img{max-width:100%}
           <strong id="qrTitle">Etiqueta do equipamento</strong>
           <div class="qr" id="qrBox"></div>
           <div id="qrCaption" class="meta"></div>
-          <p class="meta">Cole esta etiqueta no equipamento. Para o QR abrir direto o checklist, cole abaixo o link compartilhado deste app e atualize a etiqueta. Sem o link, o QR mostra os dados do equipamento.</p>
-          <label style="text-align:left">Link deste app (para o QR abrir o checklist)<input id="appLink" type="url" placeholder="Cole aqui o link do app" onchange="setAppLink(this.value)"></label>
+          <p class="meta">Cole esta etiqueta no equipamento. O QR já sai com o link público do app e abre direto o checklist deste equipamento. Só altere o campo abaixo se o app mudar de endereço.</p>
+          <label style="text-align:left">Link deste app (para o QR abrir o checklist)<input id="appLink" type="url" placeholder="https://app-manutencao-jeferson.onrender.com/" onchange="setAppLink(this.value)"></label>
           <div class="actions" style="justify-content:center">
             <button class="btn small" onclick="baixarQR()">Baixar etiqueta QR (PNG)</button>
             <button class="btn small ghost" onclick="copiarDadosQR()">Copiar dados do QR</button>
@@ -239,6 +253,12 @@ img{max-width:100%}
   <div class="card">
     <h2>Checklist de manutenção</h2>
     <p class="lead" id="checkLead">Selecione um equipamento no painel para abrir o checklist correto dele.</p>
+    <div class="toolbar" style="margin-bottom:12px">
+      <input id="buscaCodigoCheck" type="search" list="codigosAparelhos" placeholder="Ou digite o código do aparelho (sem QR)" aria-label="Código do aparelho" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();buscarPorCodigo('buscaCodigoCheck','buscaCodigoCheckResultado')}">
+      <button class="btn accent" type="button" onclick="buscarPorCodigo('buscaCodigoCheck','buscaCodigoCheckResultado')">Buscar código</button>
+    </div>
+    <div id="buscaCodigoCheckResultado" role="status" style="margin-bottom:10px"></div>
+
     <div class="grid grid3">
       <label>Equipamento<select id="cEquip"></select></label>
       <label>Tipo de manutenção
@@ -339,7 +359,9 @@ var equipments=[
  {id:"e3",codigo:"AC-001",tipo:"split",fabricante:"LG",modelo:"Dual Inverter 12.000 (exemplo)",serie:"EX-0003",capacidade:"12.000 BTU/h",cliente:"Cliente exemplo",local:"Recepção",endereco:"",responsavel:"",instalacao:"",manual:"",ultPrev:dOffset(-20),perPrev:90,ultPred:dOffset(-20),perPred:180,obs:"Exemplo de demonstração.",foto:"",exemplo:true}
 ];
 var historico=[]; // {eqId,data,tipo,tecnico,os,itens:[{grupo,item,status}],medicoes,servicos,pendencias,fotos:[{name,data}]}
-var selectedId="e1", editingId=null, checkState={}, checkPhotos=[], appLink="";
+var selectedId="e1", editingId=null, checkState={}, checkPhotos=[];
+var DEFAULT_APP_LINK="https://app-manutencao-jeferson.onrender.com/";
+var appLink=DEFAULT_APP_LINK;
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -354,7 +376,7 @@ function statusOf(e){
   var m=Math.min.apply(null,ds);
   if(m<0)return{key:"bad",label:"Vencida há "+Math.abs(m)+" dia(s)",days:m};
   if(m===0)return{key:"warn",label:"Vence hoje",days:0};
-  if(m<=7)return{key:"warn",label:"Vence em "+m+" dia(s)",days:m};
+  if(m<=30)return{key:"warn",label:"Vence em "+m+" dia(s)",days:m};
   return{key:"ok",label:"Em dia — faltam "+m+" dia(s)",days:m};
 }
 function dueText(iso){
@@ -394,7 +416,7 @@ function renderStatsAlerts(){
     return '<div class="alert '+s.key+'"><div style="font-size:1.3rem">'+(s.key==="bad"?"🔴":"🟡")+'</div><div style="flex:1"><strong>'+esc(e.codigo)+" — "+esc(TYPES[e.tipo].label)+"</strong> · "+esc(e.local)+
     '<div class="meta">Preventiva: '+fmtDate(nextPrev(e))+" ("+dueText(nextPrev(e))+") · Preditiva: "+fmtDate(nextPred(e))+" ("+dueText(nextPred(e))+")</div></div>"+
     '<button class="btn small '+(s.key==="bad"?"accent":"")+'" onclick="selectEq(\''+e.id+'\');goChecklist()">Fazer agora</button></div>';
-  }).join(""):'<div class="oknote">✅ Nenhuma manutenção vencida ou vencendo nos próximos 7 dias.</div>';
+  }).join(""):'<div class="oknote">✅ Nenhuma manutenção vencida ou vencendo nos próximos 30 dias.</div>';
 }
 
 function renderList(){
@@ -416,8 +438,9 @@ function renderList(){
   }).join(""):'<p class="meta">Nenhum equipamento encontrado. Cadastre o primeiro na aba “Cadastrar”.</p>';
 }
 
-function setAppLink(v){appLink=(v||"").trim();renderDetail();var el=$("appLink");if(el)el.value=appLink;alertBox(appLink?"QR atualizado: agora ele abre o checklist deste equipamento.":"QR voltou a mostrar só os dados do equipamento.")}
+function setAppLink(v){appLink=(v||"").trim()||DEFAULT_APP_LINK;renderDetail();var el=$("appLink");if(el)el.value=appLink;alertBox("QR atualizado: ele abre o checklist deste equipamento em "+appLink)}
 function qrPayload(e){
+  appLink=appLink||DEFAULT_APP_LINK;
   if(/^https?:\/\//i.test(appLink)){
     var mini={c:e.codigo,t:e.tipo,f:(e.fabricante||"").slice(0,30),m:(e.modelo||"").slice(0,40),l:(e.local||"").slice(0,50),cl:(e.cliente||"").slice(0,40),up:e.ultPrev,pp:e.perPrev,ud:e.ultPred,pd:e.perPred};
     try{return appLink.split("#")[0]+"#eq="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(mini)))))}catch(err){}
@@ -463,9 +486,137 @@ function syncSelects(){
   $("cEquip").innerHTML=opts||'<option value="">Nenhum equipamento</option>';
   $("rEquip").innerHTML=opts||'<option value="">Nenhum equipamento</option>';
   $("aEquip").innerHTML='<option value="">— descrever manualmente —</option>'+opts;
+  var dl=$("codigosAparelhos");if(dl)dl.innerHTML=equipments.map(function(e){return '<option value="'+esc(e.codigo)+'">'+esc(TYPES[e.tipo].label+" · "+e.local)+"</option>"}).join("");
   if(selectedId){$("cEquip").value=selectedId;$("rEquip").value=selectedId}
 }
-function renderAll(){renderStatsAlerts();renderList();renderDetail();syncSelects()}
+
+
+/* ---------- BUSCAR POR CÓDIGO (SEM QR) ---------- */
+function normalizarCodigo(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function abrirChecklistPorId(id){
+  var e=byId(id);if(!e)return;
+  selectedId=e.id;checkState={};checkPhotos=[];
+  renderList();renderDetail();syncSelects();
+  $("cEquip").value=e.id;showView("checklist");renderChecklist();
+  alertBox("Checklist de "+e.codigo+" gerado pelo código, sem QR.");
+}
+function cadastrarComCodigo(codigo){
+  limparForm();$("fCodigo").value=codigo;showView("cadastro");
+  setTimeout(function(){var el=$("fTipo");if(el)el.focus()},150);
+}
+function buscarPorCodigo(inputId,resultId){
+  var termo=($(inputId).value||"").trim();var box=$(resultId);
+  if(!termo){box.innerHTML='<div class="notice">Digite o código/TAG do aparelho para buscar.</div>';$(inputId).focus();return}
+  var q=normalizarCodigo(termo);
+  var achados=equipments.map(function(e){
+    var cod=normalizarCodigo(e.codigo),serie=normalizarCodigo(e.serie);
+    var score=cod===q?0:cod.indexOf(q)===0?1:cod.indexOf(q)>-1?2:serie&&serie===q?3:serie&&serie.indexOf(q)>-1?4:-1;
+    return{e:e,score:score};
+  }).filter(function(x){return x.score>-1}).sort(function(a,b){return a.score-b.score||a.e.codigo.localeCompare(b.e.codigo)});
+  if(!achados.length){
+    box.innerHTML='<div class="notice">Nenhum aparelho com o código <strong>'+esc(termo)+'</strong> neste celular. Confira o código ou cadastre o aparelho.</div>'+
+      '<div class="actions" style="margin-top:10px"><button class="btn accent" type="button" onclick="cadastrarComCodigo(\''+esc(termo).replace(/'/g,"\\'")+'\')">Cadastrar aparelho com este código</button></div>';
+    return;
+  }
+  if(achados.length===1||achados[0].score===0&&achados.filter(function(x){return x.score===0}).length===1){
+    box.innerHTML='<div class="oknote">✅ Aparelho encontrado: <strong>'+esc(achados[0].e.codigo)+'</strong>. Gerando checklist…</div>';
+    abrirChecklistPorId(achados[0].e.id);return;
+  }
+  box.innerHTML='<p class="meta">'+achados.length+' aparelhos encontrados. Toque no aparelho para gerar o checklist:</p>'+
+    achados.map(function(x){var e=x.e;return '<div class="alert warn"><div style="flex:1"><strong>'+esc(e.codigo)+" — "+esc(TYPES[e.tipo].label)+"</strong>"+
+      '<div class="meta">'+esc([e.cliente,e.local].filter(Boolean).join(" — "))+"<br>Próxima preventiva: "+fmtDate(nextPrev(e))+" ("+dueText(nextPrev(e))+")</div></div>"+
+      '<button class="btn small accent" type="button" onclick="abrirChecklistPorId(\''+e.id+'\')">Gerar checklist</button></div>'}).join("");
+}
+
+/* ---------- NOTIFICAÇÃO DE VENCIMENTO (30 DIAS ANTES) ---------- */
+var AVISO_DIAS=[30,7,1,0];
+var AVISO_KEY="manutencao-ac-avisos-v1";
+var swRegistration=null, avisoTimer=null;
+function avisosSalvos(){try{var d=JSON.parse(localStorage.getItem(AVISO_KEY)||"{}");return{notified:(d&&d.notified)||{},enabled:!!(d&&d.enabled)}}catch(e){return{notified:{},enabled:false}}}
+function salvarAvisos(d){try{localStorage.setItem(AVISO_KEY,JSON.stringify(d))}catch(e){}}
+function marcoAviso(days){
+  if(days==null||days>30)return null;
+  if(days<0)return"vencida";
+  for(var i=0;i<AVISO_DIAS.length;i++){if(days<=AVISO_DIAS[i]&&(i===AVISO_DIAS.length-1||days>AVISO_DIAS[i+1]))return String(AVISO_DIAS[i])}
+  return null;
+}
+function visitasProximas(){
+  var out=[];
+  equipments.forEach(function(e){
+    [["Preventiva",nextPrev(e)],["Preditiva",nextPred(e)]].forEach(function(v){
+      var days=daysUntil(v[1]);var marco=marcoAviso(days);
+      if(marco!==null)out.push({eqId:e.id,codigo:e.codigo,tipo:TYPES[e.tipo].label,local:e.local||"",cliente:e.cliente||"",kind:v[0],date:v[1],days:days,marco:marco,key:e.id+"|"+v[0]+"|"+v[1]+"|"+marco});
+    });
+  });
+  return out.sort(function(a,b){return a.days-b.days});
+}
+function textoAviso(v){
+  if(v.days<0)return v.kind+" vencida há "+Math.abs(v.days)+" dia(s) ("+fmtDate(v.date)+")";
+  if(v.days===0)return v.kind+" vence HOJE ("+fmtDate(v.date)+")";
+  if(v.days===1)return v.kind+" vence amanhã ("+fmtDate(v.date)+")";
+  return v.kind+" vence em "+v.days+" dia(s) ("+fmtDate(v.date)+") — agende a próxima visita";
+}
+function statusNotificacao(msg){
+  var el=$("notifStatus");if(!el)return;
+  var perm=("Notification" in window)?Notification.permission:"unsupported";
+  var base=msg||(perm==="granted"?"✅ Notificações ativadas neste celular. Aviso 30, 7 e 1 dia antes, no dia do vencimento e se vencer.":
+    perm==="denied"?"🔕 Notificações bloqueadas no navegador. Libere nas configurações do site/app para receber na tela do celular. O painel continua mostrando os avisos.":
+    perm==="unsupported"?"Este navegador não suporta notificação na tela. O painel continua mostrando os avisos de 30 dias.":
+    "Toque em “Ativar notificações” e permita, para ser avisado na tela do celular 30 dias antes da próxima visita (e de novo faltando 7 e 1 dia).");
+  el.innerHTML=esc(base);
+  var btn=$("btnNotif");if(btn)btn.textContent=perm==="granted"?"🔔 Notificações ativadas — testar agora":"🔔 Ativar notificações no celular";
+}
+function mostrarNotificacao(v){
+  var title="❄️ "+v.codigo+" — "+textoAviso(v);
+  var opts={body:(v.tipo+(v.local?" · "+v.local:"")+(v.cliente?" · "+v.cliente:"")),tag:"manutencao-"+v.key,renotify:true,requireInteraction:v.days<=1,data:{url:location.href.split("#")[0]}};
+  if(swRegistration&&swRegistration.showNotification)return swRegistration.showNotification(title,opts);
+  if("serviceWorker" in navigator&&navigator.serviceWorker.ready)return navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,opts)}).catch(function(){new Notification(title,opts)});
+  var n=new Notification(title,opts);n.onclick=function(){window.focus();selectEq(v.eqId);goChecklist();n.close()};return Promise.resolve();
+}
+function salvarAvisosParaSW(notified){
+  if(!("caches" in window))return Promise.resolve();
+  var items=[];
+  equipments.forEach(function(e){
+    items.push({eqId:e.id,codigo:e.codigo,tipo:TYPES[e.tipo].label,local:e.local||"",cliente:e.cliente||"",kind:"Preventiva",date:nextPrev(e)});
+    items.push({eqId:e.id,codigo:e.codigo,tipo:TYPES[e.tipo].label,local:e.local||"",cliente:e.cliente||"",kind:"Preditiva",date:nextPred(e)});
+  });
+  return caches.open("manutencao-avisos-v1").then(function(c){
+    return c.match("/__avisos.json").then(function(old){return old?old.json():null}).then(function(old){
+      var merged={};var src=(old&&old.notified)||{};
+      Object.keys(src).forEach(function(k){merged[k]=src[k]});
+      Object.keys(notified||{}).forEach(function(k){merged[k]=notified[k]});
+      return c.put("/__avisos.json",new Response(JSON.stringify({items:items,notified:merged}),{headers:{"Content-Type":"application/json"}}));
+    });
+  }).catch(function(){});
+}
+function registrarSW(){
+  if(!("serviceWorker" in navigator)||!(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))return Promise.resolve(null);
+  return navigator.serviceWorker.register("sw.js").then(function(r){
+    swRegistration=r;
+    if(r.periodicSync&&r.periodicSync.register){r.periodicSync.register("avisos-vencimento",{minInterval:24*60*60*1000}).catch(function(){})}
+    return r;
+  }).catch(function(){return null});
+}
+function verificarAvisosVencimento(){
+  var d=avisosSalvos();var pendentes=visitasProximas().filter(function(v){return!d.notified[v.key]});
+  salvarAvisosParaSW(d.notified);
+  if(!("Notification" in window)||Notification.permission!=="granted"||!pendentes.length)return Promise.resolve(pendentes);
+  var chain=Promise.resolve();
+  pendentes.forEach(function(v){chain=chain.then(function(){return mostrarNotificacao(v)}).then(function(){d.notified[v.key]=new Date().toISOString()}).catch(function(){})});
+  return chain.then(function(){salvarAvisos(d);salvarAvisosParaSW(d.notified);return pendentes});
+}
+function agendarAvisos(){clearTimeout(avisoTimer);avisoTimer=setTimeout(function(){verificarAvisosVencimento()},400)}
+function ativarNotificacoes(){
+  if(!("Notification" in window)){statusNotificacao();return}
+  Notification.requestPermission().then(function(p){
+    var d=avisosSalvos();d.enabled=(p==="granted");salvarAvisos(d);
+    return registrarSW().then(function(){statusNotificacao();return verificarAvisosVencimento()}).then(function(pend){
+      if(p==="granted"&&(!pend||!pend.length))statusNotificacao("✅ Notificações ativadas neste celular. Nenhuma visita vence nos próximos 30 dias agora; quando faltar 30 dias, o aviso aparece na tela.");
+    });
+  }).catch(function(){statusNotificacao()});
+}
+
+function renderAll(){renderStatsAlerts();renderList();renderDetail();syncSelects();agendarAvisos()}
 
 function baixarQR(){
   var e=byId(selectedId); if(!e)return;
@@ -627,7 +778,7 @@ function concluirChecklist(){
     itens.push({grupo:g[0],item:item,status:checkState[gi+"-"+ii]||"Não verificado"});
   })});
   var meds={};MEDICOES.forEach(function(m,i){var v=$("med"+i).value.trim();if(v)meds[m]=v});
-  historico.push({eqId:e.id,data:data,tipo:tipo,tecnico:document.getElementById("cTecnico").value.trim(),cpf:(document.getElementById("cCPF")||{}).value||"",hora:(document.getElementById("cHora")||{}).value||"",os:$("cOS").value.trim(),
+  historico.push({eqId:e.id,data:data,tipo:tipo,tecnico:$("cTecnico").value.trim(),os:$("cOS").value.trim(),
     acomp:$("cAcomp").value.trim(),itens:itens,medicoes:meds,servicos:$("cServicos").value.trim(),
     pendencias:$("cPendencias").value.trim(),fotos:checkPhotos.slice()});
   if(tipo==="Preventiva")e.ultPrev=data;
@@ -786,8 +937,11 @@ function sImg(v){return (typeof v==="string"&&/^data:image\/(png|jpeg|jpg|webp|g
 function sDate(v){return (typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v))?v:""}
 function sNum(v,d){var n=Number(v);return (isFinite(n)&&n>=1&&n<=1095)?Math.round(n):d}
 function sanitizeEquipments(list,idMap){
+  var used={};
   return list.slice(0,500).filter(function(e){return e&&typeof e==="object"}).map(function(e,i){
-    var id="imp"+Date.now()+"_"+i; idMap[String(e.id)]=id;
+    var rawId=String(e.id||"");
+    var id=/^[A-Za-z0-9_-]{1,80}$/.test(rawId)&&!used[rawId]?rawId:("imp"+Date.now()+"_"+i);
+    used[id]=true; idMap[rawId]=id;
     var tipo=TYPES[e.tipo]?e.tipo:"outro";
     return{id:id,codigo:sStr(e.codigo)||("EQ-"+(i+1)),tipo:tipo,fabricante:sStr(e.fabricante),modelo:sStr(e.modelo),
       serie:sStr(e.serie),capacidade:sStr(e.capacidade),cliente:sStr(e.cliente),local:sStr(e.local),
@@ -803,7 +957,7 @@ function sanitizeHistory(list,idMap){
     var meds={};
     if(h.medicoes&&typeof h.medicoes==="object")Object.keys(h.medicoes).slice(0,30).forEach(function(k){meds[sStr(k)]=sStr(h.medicoes[k])});
     return{eqId:idMap[String(h.eqId)],data:sDate(h.data),tipo:["Preventiva","Preditiva","Corretiva"].indexOf(h.tipo)>-1?h.tipo:"Preventiva",
-      tecnico:sStr(h.tecnico),cpf:sStr(h.cpf),hora:sStr(h.hora),os:sStr(h.os),acomp:sStr(h.acomp),
+      tecnico:sStr(h.tecnico),os:sStr(h.os),acomp:sStr(h.acomp),
       itens:Array.isArray(h.itens)?h.itens.slice(0,200).map(function(i){return{grupo:sStr(i&&i.grupo),item:sStr(i&&i.item),status:sStr(i&&i.status)}}):[],
       medicoes:meds,servicos:sStr(h.servicos),pendencias:sStr(h.pendencias),
       fotos:Array.isArray(h.fotos)?h.fotos.slice(0,30).map(function(p){return{name:sStr(p&&p.name),data:sImg(p&&p.data)}}).filter(function(p){return p.data}):[]};
@@ -836,22 +990,30 @@ $("cEquip").addEventListener("change",function(){checkState={};renderChecklist()
 $("cTipo").addEventListener("change",function(){checkState={};renderChecklist()});
 $("rEquip").addEventListener("change",function(){selectedId=this.value;renderList();renderDetail()});
 renderAll();
-(function(){
+window.abrirEquipamentoDoQR=function(){
   try{
     var m=(location.hash||"").match(/#eq=([^&]+)/);
-    if(!m)return;
+    if(!m)return false;
     var raw=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
     var obj=raw.c?{codigo:raw.c,tipo:raw.t,fabricante:raw.f,modelo:raw.m,local:raw.l,cliente:raw.cl,ultPrev:raw.up,perPrev:raw.pp,ultPred:raw.ud,perPred:raw.pd}:raw;
     var idMap={}, list=sanitizeEquipments([obj],idMap);
-    if(!list.length)return;
+    if(!list.length)return false;
     var incoming=list[0];
-    var existing=equipments.filter(function(e){return e.codigo===incoming.codigo})[0];
-    if(existing){incoming.id=existing.id;equipments[equipments.indexOf(existing)]=incoming;}
-    else equipments.unshift(incoming);
-    selectedId=incoming.id;renderAll();showView("checklist");
-    alertBox("Equipamento "+incoming.codigo+" aberto pelo QR. Checklist pronto.");
-  }catch(err){}
-})();
+    var existing=equipments.filter(function(e){return String(e.codigo).trim().toLowerCase()===String(incoming.codigo).trim().toLowerCase()})[0];
+    if(existing){
+      // QR nunca apaga nem sobrescreve o cadastro já salvo neste aparelho:
+      // só completa campo vazio e seleciona o equipamento existente.
+      Object.keys(incoming).forEach(function(k){if(k!=="id"&&(existing[k]===""||existing[k]==null)&&incoming[k]!==""&&incoming[k]!=null)existing[k]=incoming[k]});
+      selectedId=existing.id;
+    }else{
+      equipments.unshift(incoming);
+      selectedId=incoming.id;
+    }
+    renderAll();showView("checklist");
+    alertBox("Equipamento "+incoming.codigo+" aberto pelo QR. Nova visita/checklist pronto, sem apagar o cadastro salvo.");
+    return true;
+  }catch(err){return false}
+};
 </script>
 
 <div id="printArea"></div>
@@ -863,16 +1025,23 @@ renderAll();
  function load(){
    try{
      var d=JSON.parse(localStorage.getItem(KEY)||"null");
-     if(d&&Array.isArray(d.equipments)&&d.equipments.length){
+     if(d&&Array.isArray(d.equipments)){
        var idMap={}; equipments=sanitizeEquipments(d.equipments,idMap);
        historico=Array.isArray(d.history)?sanitizeHistory(d.history,idMap):[];
-       appLink=typeof d.appLink==="string"?d.appLink:"";
-       selectedId=equipments[0].id; renderAll();
+       appLink=(typeof d.appLink==="string"&&/^https?:\/\//i.test(d.appLink.trim()))?d.appLink.trim():DEFAULT_APP_LINK;
+       selectedId=(d.selectedId&&equipments.some(function(e){return e.id===d.selectedId}))?d.selectedId:(equipments[0]?equipments[0].id:null); renderAll();
        var el=document.getElementById("appLink"); if(el)el.value=appLink;
      }
    }catch(e){}
  }
  load();
+ var elLink=document.getElementById("appLink"); if(elLink)elLink.value=appLink||DEFAULT_APP_LINK;
+ if(window.abrirEquipamentoDoQR)window.abrirEquipamentoDoQR();
+ window.addEventListener("hashchange",function(){if(window.abrirEquipamentoDoQR&&window.abrirEquipamentoDoQR())save()});
+ if(window.statusNotificacao)window.statusNotificacao();
+ if(window.registrarSW)window.registrarSW().then(function(){if(window.verificarAvisosVencimento)window.verificarAvisosVencimento()});
+ setInterval(function(){if(window.verificarAvisosVencimento)window.verificarAvisosVencimento()},60*60*1000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden&&window.verificarAvisosVencimento)window.verificarAvisosVencimento()});
  document.addEventListener("click",function(){setTimeout(save,80)},true);
  document.addEventListener("change",function(){setTimeout(save,80)},true);
  document.addEventListener("input",function(){setTimeout(save,300)},true);
@@ -920,5 +1089,5 @@ renderAll();
  };
 })();
 </script>
-<script>(function(){function el(i){return document.getElementById(i)}function pad(n){return String(n).padStart(2,'0')}function agora(){var d=new Date();return{data:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),hora:pad(d.getHours())+':'+pad(d.getMinutes())}}function mascara(v){v=v.replace(/\D/g,'').slice(0,11);if(v.length>9)return v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9);if(v.length>6)return v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);if(v.length>3)return v.slice(0,3)+'.'+v.slice(3);return v}if(!el('cData')||!el('cTecnico'))return;el('cData').closest('label').insertAdjacentHTML('afterend','<label>Hora<input id="cHora" type="time"></label>');el('cTecnico').closest('label').insertAdjacentHTML('afterend','<label>CPF do técnico<input id="cCPF" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><small>Nome e CPF ficam salvos neste celular e são preenchidos automaticamente.</small></label>');el('cTecnico').setAttribute('autocomplete','name');function perfil(){try{return JSON.parse(localStorage.getItem('manutencao-tecnico')||'{}')}catch(e){return{}}}function salvarPerfil(){try{localStorage.setItem('manutencao-tecnico',JSON.stringify({nome:el('cTecnico').value.trim(),cpf:el('cCPF').value.trim()}))}catch(e){}}function preencher(force){var a=agora();if(force){el('cData').dataset.manual='';el('cHora').dataset.manual=''}if(force||!el('cData').value)el('cData').value=a.data;if(force||!el('cHora').value)el('cHora').value=a.hora;var p=perfil();if(p.nome&&!el('cTecnico').value)el('cTecnico').value=p.nome;if(p.cpf&&!el('cCPF').value)el('cCPF').value=p.cpf;if(p.nome&&el('fResponsavel')&&!el('fResponsavel').value)el('fResponsavel').value=p.nome}el('cTecnico').addEventListener('input',function(){if(el('fResponsavel'))el('fResponsavel').value=this.value;salvarPerfil()});el('cCPF').addEventListener('input',function(){this.value=mascara(this.value);salvarPerfil()});if(el('fResponsavel'))el('fResponsavel').addEventListener('input',function(){el('cTecnico').value=this.value;salvarPerfil()});['cData','cHora'].forEach(function(i){el(i).addEventListener('change',function(){this.dataset.manual='1'})});document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){if(b.textContent.indexOf('Checklist')>=0)setTimeout(function(){preencher(true)},50)})});setInterval(function(){var v=el('view-checklist');if(v&&v.classList.contains('active')&&!el('cHora').dataset.manual&&!el('cData').dataset.manual)preencher(true)},30000);if(typeof concluirChecklist==='function'){var origConcluir=concluirChecklist;concluirChecklist=function(){preencher(false);salvarPerfil();var antes=0;try{antes=state.historico.length}catch(e){}var r=origConcluir.apply(this,arguments);try{if(state.historico.length>antes){var h=state.historico[state.historico.length-1];h.cpf=el('cCPF').value.trim();h.hora=el('cHora').value;save();renderHistory()}}catch(e){}return r}}if(typeof limparChecklist==='function'){var origLimpar=limparChecklist;limparChecklist=function(){var r=origLimpar.apply(this,arguments);setTimeout(function(){preencher(true)},50);return r}}preencher(true);})();</script></body>
+</body>
 </html>
