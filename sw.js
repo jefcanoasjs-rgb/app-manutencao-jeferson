@@ -1,4 +1,4 @@
-/* Manutenção AC QR — avisos de vencimento 30 dias antes da próxima visita */
+/* Luis B. — avisos de vencimento 30 dias antes da próxima visita */
 const CACHE = 'manutencao-avisos-v1';
 const AVISOS_URL = '/__avisos.json';
 const MARCOS = [30, 7, 1, 0];
