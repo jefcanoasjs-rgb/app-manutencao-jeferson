@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#075e75">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Manutenção AC">
+<meta name="description" content="Manutenção de ar-condicionado com QR Code: preventiva, preditiva, checklist, fotos, avisos e relatório.">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23075e75'/%3E%3Ctext x='96' y='122' font-size='92' text-anchor='middle'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<title>Manutenção Ar-Condicionado QR</title>
+<script>/* QRCode.js (MIT) embutido para gerar o QR sem depender de rede */
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+<style>
+:root{
+  --bg:#eef3f6; --surface:#ffffff; --surface2:#e6eef3; --ink:#10222e; --muted:#5a7182;
+  --line:#cfdde6; --brand:#075e75; --brand2:#0a87a8; --accent:#f97316; --ok:#15803d; --warn:#b45309; --bad:#dc2626;
+  --okbg:#dcfce7; --warnbg:#fef3c7; --badbg:#fee2e2; --shadow:0 10px 28px rgba(7,52,68,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b161d;--surface:#12232e;--surface2:#18303e;--ink:#edf6fa;--muted:#a7bfcc;--line:#294756;--brand:#0e7490;--brand2:#22a8c9;--okbg:#123524;--warnbg:#3d2c0d;--badbg:#3d1515;--shadow:0 10px 28px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 14px 44px}
+header{background:linear-gradient(135deg,#06384a,#075e75 55%,#0a87a8);color:#fff;padding:26px 0 20px}
+header .wrap{padding-bottom:0}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9be3f5;margin:0 0 6px}
+h1{margin:0;font-size:clamp(1.65rem,5vw,2.6rem);line-height:1.08}
+.sub{margin:10px 0 0;color:#d7f0f7;max-width:720px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:1.55rem;line-height:1}
+.stat span{font-size:.8rem;color:#d7f0f7}
+nav{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
+nav button{flex:1 1 30%;border:0;background:transparent;border-radius:10px;padding:9px 12px;font-weight:700;color:var(--muted);white-space:nowrap}
+nav button.active{background:var(--brand);color:#fff}
+section.view{display:none;padding-top:18px}
+section.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+h2{margin:0 0 6px;font-size:1.3rem}
+h3{margin:0 0 8px;font-size:1.05rem}
+p.lead{color:var(--muted);line-height:1.5;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}}
+label{display:block;font-weight:700;font-size:.88rem;margin-bottom:12px}
+label small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+input,select,textarea{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}
+textarea{min-height:84px;resize:vertical}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:44px}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--bad)}
+.btn.small{padding:8px 11px;min-height:40px;font-size:.88rem}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.badge{display:inline-flex;padding:4px 9px;border-radius:999px;font-size:.76rem;font-weight:800}
+.badge.ok{background:var(--okbg);color:var(--ok)} .badge.warn{background:var(--warnbg);color:var(--warn)} .badge.bad{background:var(--badbg);color:var(--bad)} .badge.info{background:var(--surface2);color:var(--brand2)}
+.eq{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.eq.selected{outline:3px solid var(--brand2)}
+.eq h3{margin:8px 0 3px}
+.meta{color:var(--muted);font-size:.9rem;line-height:1.45}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.due div{background:var(--surface2);border-radius:10px;padding:9px;font-size:.84rem}
+.due b{display:block;font-size:.95rem}
+.alert{border-radius:14px;padding:13px 15px;margin-bottom:10px;border:1px solid var(--line);background:var(--surface);display:flex;gap:12px;align-items:flex-start}
+.alert.bad{border-color:var(--bad);background:var(--badbg)} .alert.warn{border-color:var(--warn);background:var(--warnbg)}
+.qrbox{background:#fff;color:#10222e;border-radius:14px;padding:16px;text-align:center;border:2px dashed #9db8c6}
+.qrbox .qr{display:flex;justify-content:center;margin:10px auto;background:#fff;padding:8px;width:196px;height:196px;align-items:center}
+.qrbox .qr img,.qrbox .qr canvas{max-width:180px!important;max-height:180px!important}
+.checkitem{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px;background:var(--surface)}
+.checkitem p{margin:0 0 9px;line-height:1.4}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:7px 12px;font-weight:700;min-height:38px}
+.seg button.on-ok{background:var(--ok);color:#fff}.seg button.on-at{background:var(--warn);color:#fff}.seg button.on-nok{background:var(--bad);color:#fff}.seg button.on-na{background:#64748b;color:#fff}
+.progress{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand2);width:0;transition:width .25s}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.photos figure{margin:0}.photos img{width:100%;height:120px;object-fit:cover;border-radius:11px;border:1px solid var(--line)}
+.photos figcaption{font-size:.78rem;color:var(--muted);margin-top:4px;word-break:break-all}
+.notice{background:var(--warnbg);border:1px solid var(--warn);border-radius:12px;padding:12px;line-height:1.5}
+.oknote{background:var(--okbg);border:1px solid var(--ok);border-radius:12px;padding:12px;line-height:1.5}
+ul.tight{line-height:1.6;padding-left:20px}
+.toolbar{display:grid;gap:10px;margin-bottom:12px}
+@media(min-width:760px){.toolbar{grid-template-columns:2fr 1fr 1fr}}
+.hidden{display:none!important}
+footer{color:var(--muted);font-size:.85rem;line-height:1.5;padding:8px 0 0}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.due{grid-template-columns:1fr}}
+
+/* --- versão celular --- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+input,select,textarea{font-size:16px} /* evita zoom automático no iPhone */
+button,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img{max-width:100%}
+#mobileHelp{background:#fff7ed;color:#7c2d12;border-bottom:1px solid #fed7aa;padding:12px 14px;font-size:.95rem;line-height:1.45}
+#mobileHelp b{display:block;margin-bottom:2px}
+#mobileHelp button{float:right;border:0;background:#f97316;color:#fff;border-radius:9px;padding:7px 11px;font-weight:800;min-height:38px}
+@media(max-width:700px){
+ header{padding:18px 0 14px}.wrap{padding-left:12px;padding-right:12px}
+ h1{font-size:1.55rem}.sub{font-size:.95rem}.stats{gap:8px}.stat{padding:10px}.stat b{font-size:1.3rem}
+ nav{position:fixed;left:0;right:0;bottom:0;top:auto;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+ nav .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px}
+ nav button{flex:none;padding:8px 2px;font-size:.72rem;line-height:1.15;min-height:52px;white-space:normal}
+ .card{padding:14px;border-radius:14px}.actions .btn{flex:1 1 100%}
+ .seg button{flex:1 1 22%;padding:9px 4px}
+ .qrbox .qr{width:180px;height:180px}
+}
+@media print{body>*{display:none!important}#printArea{display:block!important;color:#000;background:#fff;padding:18px;font-family:Arial,sans-serif}#printArea img{max-width:320px;display:block;margin:8px 0}}
+#printArea{display:none}
+</style>
+</head>
+<body>
+<div id="mobileHelp"><button type="button" onclick="document.getElementById('mobileHelp').remove()">Entendi</button><b>📱 Abrir no celular</b>Se chegou pelo WhatsApp: baixe o arquivo, toque nele e escolha <strong>Chrome</strong> (Android) ou abra no <strong>Safari/Chrome</strong> (iPhone). Depois use o menu do navegador → <strong>Adicionar à tela inicial</strong> para virar ícone de app. Os dados ficam salvos neste aparelho; exporte backup no fim do dia.</div>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Preventiva · Preditiva · Corretiva</p>
+    <h1>Manutenção de ar-condicionado com QR Code</h1>
+    <p class="sub">Cadastre cada equipamento, cole a etiqueta QR no local, abra o checklist certo para split, fan coil, chiller, VRF e outros, anexe fotos, receba avisos de vencimento e gere o relatório em PDF.</p>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>equipamentos</span></div>
+      <div class="stat"><b id="stBad">0</b><span>vencidas</span></div>
+      <div class="stat"><b id="stWarn">0</b><span>vencendo em 7 dias</span></div>
+      <div class="stat"><b id="stOk">0</b><span>em dia</span></div>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <button data-view="painel" class="active">Painel e avisos</button>
+  <button data-view="cadastro">＋ Cadastrar</button>
+  <button data-view="checklist">Checklist</button>
+  <button data-view="assistente">Assistente / manual</button>
+  <button data-view="relatorio">Relatório PDF</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- PAINEL -->
+<section id="view-painel" class="view active">
+  <div class="card">
+    <h2>Avisos de manutenção</h2>
+    <p class="lead">O aviso é calculado pela última manutenção + a periodicidade definida para cada equipamento. Vermelho = vencida. Amarelo = vence nos próximos 7 dias.</p>
+    <div id="alerts"></div>
+  </div>
+
+  <div class="card">
+    <h2>Equipamentos cadastrados</h2>
+    <p class="lead">Toque em um equipamento para ver a etiqueta QR, abrir o checklist ou gerar o relatório. Os três primeiros são exemplos para demonstração — exclua e cadastre os reais.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar por código, cliente, local, fabricante, modelo..." aria-label="Buscar equipamento">
+      <select id="filterStatus" aria-label="Filtrar por situação">
+        <option value="">Todas as situações</option><option value="bad">Vencidas</option><option value="warn">Vencendo</option><option value="ok">Em dia</option>
+      </select>
+      <select id="filterType" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select>
+    </div>
+    <div id="eqList" class="grid grid2"></div>
+  </div>
+
+  <div class="card" id="detailCard">
+    <h2>Equipamento selecionado e etiqueta QR</h2>
+    <div id="detailEmpty" class="notice">Selecione um equipamento acima ou cadastre um novo.</div>
+    <div id="detail" class="hidden">
+      <div class="grid grid2">
+        <div>
+          <div id="detailInfo"></div>
+          <div class="actions">
+            <button class="btn accent" onclick="goChecklist()">Abrir checklist</button>
+            <button class="btn" onclick="showView('relatorio')">Relatório PDF</button>
+            <button class="btn ghost" onclick="buscarManual()">Buscar manual do fabricante</button>
+            <button class="btn ghost" onclick="editarSelecionado()">Editar cadastro</button>
+            <button class="btn danger" onclick="excluirSelecionado()">Excluir</button>
+          </div>
+        </div>
+        <div class="qrbox">
+          <strong id="qrTitle">Etiqueta do equipamento</strong>
+          <div class="qr" id="qrBox"></div>
+          <div id="qrCaption" class="meta"></div>
+          <p class="meta">Cole esta etiqueta no equipamento. Para o QR abrir direto o checklist, cole abaixo o link compartilhado deste app e atualize a etiqueta. Sem o link, o QR mostra os dados do equipamento.</p>
+          <label style="text-align:left">Link deste app (para o QR abrir o checklist)<input id="appLink" type="url" placeholder="Cole aqui o link do app" onchange="setAppLink(this.value)"></label>
+          <div class="actions" style="justify-content:center">
+            <button class="btn small" onclick="baixarQR()">Baixar etiqueta QR (PNG)</button>
+            <button class="btn small ghost" onclick="copiarDadosQR()">Copiar dados do QR</button>
+          </div>
+        </div>
+      </div>
+      <h3 style="margin-top:18px">Histórico deste equipamento</h3>
+      <div id="history"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CADASTRO -->
+<section id="view-cadastro" class="view">
+  <form class="card" id="eqForm">
+    <h2 id="formTitle">Cadastrar equipamento</h2>
+    <p class="lead">Preencha ao chegar no local. Ao salvar, o QR Code é gerado na hora e os avisos de próxima preventiva e preditiva entram no painel.</p>
+    <div class="grid grid2">
+      <label>Código / TAG do equipamento *<input id="fCodigo" required placeholder="Ex.: AC-001, FC-03, CHILLER-01"></label>
+      <label>Tipo de equipamento *<select id="fTipo" required></select><small id="tipoHint"></small></label>
+      <label>Fabricante<input id="fFabricante" placeholder="Ex.: Carrier, Daikin, LG, Midea, Trane, York"></label>
+      <label>Modelo<input id="fModelo" placeholder="Ex.: modelo exato da plaqueta"></label>
+      <label>Número de série<input id="fSerie" placeholder="Número de série da plaqueta"></label>
+      <label>Capacidade<input id="fCapacidade" placeholder="Ex.: 12.000 BTU/h, 5 TR, 120 TR"></label>
+      <label>Cliente / empresa<input id="fCliente" placeholder="Nome do cliente ou empresa"></label>
+      <label>Local / setor *<input id="fLocal" required placeholder="Ex.: Sala 204, cobertura, casa de máquinas"></label>
+      <label>Endereço<input id="fEndereco" placeholder="Rua, número, cidade"></label>
+      <label>Responsável / técnico<input id="fResponsavel" placeholder="Quem atende este equipamento"></label>
+      <label>Data de instalação<input id="fInstalacao" type="date"></label>
+      <label>Link do manual do fabricante (se já tiver)<input id="fManual" type="url" placeholder="Cole o link do manual em PDF"></label>
+    </div>
+    <h3 style="margin-top:8px">Periodicidade e avisos</h3>
+    <div class="grid grid2">
+      <label>Última manutenção preventiva<input id="fUltPrev" type="date"></label>
+      <label>Repetir preventiva a cada (dias) *<input id="fPerPrev" type="number" min="1" max="730" required><small>Ex.: 30 = mensal, 90 = trimestral, 180 = semestral.</small></label>
+      <label>Última manutenção preditiva<input id="fUltPred" type="date"></label>
+      <label>Repetir preditiva a cada (dias) *<input id="fPerPred" type="number" min="1" max="1095" required></label>
+    </div>
+    <label>Observações do equipamento<textarea id="fObs" placeholder="Acesso, escada, chave da sala, gás refrigerante, particularidades..."></textarea></label>
+    <label>Foto do equipamento / plaqueta<input id="fFoto" type="file" accept="image/*"></label>
+    <div class="actions">
+      <button class="btn accent" type="submit">Salvar e gerar QR Code</button>
+      <button class="btn ghost" type="button" onclick="limparForm()">Limpar</button>
+    </div>
+    <p class="meta" style="margin-top:12px">Os dados ficam nesta sessão do app. Para guardar e continuar depois, use <strong>Exportar backup</strong> na aba Relatório PDF e importe o arquivo ao abrir novamente.</p>
+    <div id="formMsg"></div>
+  </form>
+</section>
+
+<!-- CHECKLIST -->
+<section id="view-checklist" class="view">
+  <div class="card">
+    <h2>Checklist de manutenção</h2>
+    <p class="lead" id="checkLead">Selecione um equipamento no painel para abrir o checklist correto dele.</p>
+    <div class="grid grid3">
+      <label>Equipamento<select id="cEquip"></select></label>
+      <label>Tipo de manutenção
+        <select id="cTipo"><option value="Preventiva">Preventiva</option><option value="Preditiva">Preditiva</option><option value="Corretiva">Corretiva</option></select>
+      </label>
+      <label>Data<input id="cData" type="date"></label>
+      <label>Técnico responsável<input id="cTecnico" placeholder="Nome do técnico"></label>
+      <label>Cliente presente / acompanhante<input id="cAcomp" placeholder="Nome de quem acompanhou"></label>
+      <label>Ordem de serviço (OS)<input id="cOS" placeholder="Número da OS, se houver"></label>
+    </div>
+    <div class="progress" aria-label="Progresso do checklist"><i id="progBar"></i></div>
+    <p class="meta" id="progText" style="margin-top:6px"></p>
+  </div>
+  <div id="checkGroups"></div>
+  <div class="card">
+    <h3>Medições</h3>
+    <div class="grid grid3" id="medicoes"></div>
+    <label>Serviços executados / peças trocadas<textarea id="cServicos" placeholder="Descreva o que foi feito, peças, gás, limpeza, ajustes..."></textarea></label>
+    <label>Pendências e recomendações<textarea id="cPendencias" placeholder="O que ficou pendente, orçamento sugerido, retorno necessário..."></textarea></label>
+    <label>Fotos da manutenção (antes, durante, depois, plaqueta, defeito)
+      <input id="cFotos" type="file" accept="image/*" multiple>
+      <small>As fotos anexadas entram no relatório em PDF.</small>
+    </label>
+    <div class="photos" id="photoPrev"></div>
+    <div class="actions">
+      <button class="btn accent" onclick="concluirChecklist()">Concluir manutenção e atualizar próximo aviso</button>
+      <button class="btn ghost" onclick="limparChecklist()">Limpar marcações</button>
+    </div>
+    <div id="checkMsg" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ASSISTENTE -->
+<section id="view-assistente" class="view">
+  <div class="card">
+    <h2>Assistente do equipamento e manual do fabricante</h2>
+    <p class="lead">Descreva o equipamento e o problema. O assistente monta o diagnóstico provável, o que verificar primeiro, o plano de manutenção recomendado e a busca exata do manual oficial do fabricante.</p>
+    <div class="grid grid2">
+      <label>Equipamento cadastrado (opcional)<select id="aEquip"><option value="">— descrever manualmente —</option></select></label>
+      <label>Tipo<select id="aTipo"></select></label>
+      <label>Fabricante<input id="aFabricante" placeholder="Ex.: Daikin"></label>
+      <label>Modelo<input id="aModelo" placeholder="Modelo da plaqueta"></label>
+    </div>
+    <label>O que está acontecendo? Descreva o sintoma
+      <textarea id="aSintoma" placeholder="Ex.: não gela, congela a serpentina, vaza água, faz barulho, desarma o disjuntor, pressão alta, alarme no chiller..."></textarea>
+    </label>
+    <div class="actions">
+      <button class="btn accent" onclick="analisar()">Analisar e montar plano</button>
+      <button class="btn ghost" onclick="buscarManualAssistente()">Buscar manual do fabricante</button>
+    </div>
+    <div id="assistenteOut" style="margin-top:14px"></div>
+    <p class="meta" style="margin-top:12px">Orientação de apoio ao técnico. Antes de intervir, confirme pressões, gás, tensão e procedimentos no manual oficial do fabricante e nas normas de segurança aplicáveis.</p>
+  </div>
+</section>
+
+<!-- RELATORIO -->
+<section id="view-relatorio" class="view">
+  <div class="card">
+    <h2>Relatório em PDF</h2>
+    <p class="lead">Gera o PDF do equipamento com cadastro, próximas manutenções, último checklist concluído, medições, pendências e fotos anexadas. Também gera o relatório geral de todos os equipamentos e vencimentos.</p>
+    <label>Equipamento<select id="rEquip"></select></label>
+    <div class="actions">
+      <button class="btn accent" onclick="gerarPDFEquipamento()">Baixar PDF deste equipamento</button>
+      <button class="btn" onclick="gerarPDFGeral()">Baixar PDF geral / vencimentos</button>
+    </div>
+    <div id="pdfMsg" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h3>Guardar os dados (backup)</h3>
+    <p class="lead">Os dados ficam salvos automaticamente neste celular/navegador. Mesmo assim, exporte o backup ao terminar o dia e guarde no Drive ou WhatsApp, para trocar de aparelho sem perder equipamentos, históricos e avisos.</p>
+    <div class="actions">
+      <button class="btn" onclick="exportarBackup()">Exportar backup</button>
+      <label class="btn ghost" style="margin:0">Importar backup<input id="importFile" type="file" accept=".json,application/json" class="hidden"></label>
+    </div>
+    <div id="backupMsg" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<footer>Feito para técnicos de refrigeração e manutenção predial: QR por equipamento, checklist por tipo, avisos de periodicidade, fotos e relatório em PDF para entregar ao cliente.</footer>
+</main>
+
+<script>
+var TYPES={
+ split:{label:"Split Hi-Wall",prev:90,pred:180,hint:"Preventiva trimestral e preditiva semestral são o padrão sugerido."},
+ cassete:{label:"Cassete (teto)",prev:90,pred:180,hint:"Atenção à bomba de dreno e ao acesso pelo forro."},
+ piso:{label:"Piso-Teto",prev:90,pred:180,hint:"Verificar dreno, bandeja e distribuição de ar."},
+ fancoil:{label:"Fan Coil",prev:30,pred:90,hint:"Filtro e serpentina pedem atenção mensal."},
+ chiller:{label:"Chiller",prev:30,pred:90,hint:"Inspeção mensal e preditiva trimestral (óleo, vibração, tendência)."},
+ vrf:{label:"VRF / VRV",prev:90,pred:180,hint:"Conferir comunicação, endereçamento e histórico de erros."},
+ rooftop:{label:"Self Contained / Rooftop",prev:60,pred:90,hint:"Correias, polias, filtros e vedação da cobertura."},
+ torre:{label:"Torre de resfriamento / Bombas",prev:30,pred:90,hint:"Qualidade da água, enchimento, bicos e vibração das bombas."},
+ outro:{label:"Outro sistema de climatização",prev:90,pred:180,hint:"Ajuste a periodicidade conforme o fabricante."}
+};
+function dOffset(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+var equipments=[
+ {id:"e1",codigo:"CHILLER-01",tipo:"chiller",fabricante:"Carrier",modelo:"30XA (exemplo)",serie:"EX-0001",capacidade:"120 TR",cliente:"Empresa exemplo",local:"Casa de máquinas",endereco:"",responsavel:"",instalacao:"",manual:"",ultPrev:dOffset(-42),perPrev:30,ultPred:dOffset(-70),perPred:90,obs:"Exemplo de demonstração.",foto:"",exemplo:true},
+ {id:"e2",codigo:"FC-03",tipo:"fancoil",fabricante:"Trane",modelo:"Fan coil teto (exemplo)",serie:"EX-0002",capacidade:"3 TR",cliente:"Empresa exemplo",local:"3º andar — sala de reuniões",endereco:"",responsavel:"",instalacao:"",manual:"",ultPrev:dOffset(-26),perPrev:30,ultPred:dOffset(-40),perPred:90,obs:"Exemplo de demonstração.",foto:"",exemplo:true},
+ {id:"e3",codigo:"AC-001",tipo:"split",fabricante:"LG",modelo:"Dual Inverter 12.000 (exemplo)",serie:"EX-0003",capacidade:"12.000 BTU/h",cliente:"Cliente exemplo",local:"Recepção",endereco:"",responsavel:"",instalacao:"",manual:"",ultPrev:dOffset(-20),perPrev:90,ultPred:dOffset(-20),perPred:180,obs:"Exemplo de demonstração.",foto:"",exemplo:true}
+];
+var historico=[]; // {eqId,data,tipo,tecnico,os,itens:[{grupo,item,status}],medicoes,servicos,pendencias,fotos:[{name,data}]}
+var selectedId="e1", editingId=null, checkState={}, checkPhotos=[], appLink="";
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtDate(iso){if(!iso)return"—";var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function addDays(iso,n){if(!iso)return"";var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+Number(n||0));return d.toISOString().slice(0,10)}
+function daysUntil(iso){if(!iso)return null;var t=new Date();t.setHours(12,0,0,0);var d=new Date(iso+"T12:00:00");return Math.round((d-t)/86400000)}
+function nextPrev(e){return addDays(e.ultPrev,e.perPrev)}
+function nextPred(e){return addDays(e.ultPred,e.perPred)}
+function statusOf(e){
+  var ds=[daysUntil(nextPrev(e)),daysUntil(nextPred(e))].filter(function(x){return x!==null});
+  if(!ds.length)return{key:"warn",label:"Sem data de manutenção",days:null};
+  var m=Math.min.apply(null,ds);
+  if(m<0)return{key:"bad",label:"Vencida há "+Math.abs(m)+" dia(s)",days:m};
+  if(m===0)return{key:"warn",label:"Vence hoje",days:0};
+  if(m<=7)return{key:"warn",label:"Vence em "+m+" dia(s)",days:m};
+  return{key:"ok",label:"Em dia — faltam "+m+" dia(s)",days:m};
+}
+function dueText(iso){
+  var d=daysUntil(iso); if(d===null)return"sem data";
+  if(d<0)return"vencida há "+Math.abs(d)+" dia(s)"; if(d===0)return"vence hoje";
+  return"faltam "+d+" dia(s)";
+}
+function byId(id){return equipments.filter(function(e){return e.id===id})[0]}
+
+function showView(v){
+  document.querySelectorAll("section.view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(v==="checklist")renderChecklist();
+}
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.view)})});
+
+function fillTypeSelects(){
+  var opts=Object.keys(TYPES).map(function(k){return '<option value="'+k+'">'+esc(TYPES[k].label)+"</option>"}).join("");
+  $("fTipo").innerHTML=opts; $("aTipo").innerHTML=opts;
+  $("filterType").innerHTML='<option value="">Todos os tipos</option>'+opts;
+}
+function syncPeriod(){
+  var t=TYPES[$("fTipo").value]; if(!t)return;
+  $("tipoHint").textContent=t.hint;
+  if(!editingId){$("fPerPrev").value=t.prev;$("fPerPred").value=t.pred}
+}
+
+function renderStatsAlerts(){
+  var bad=0,warn=0,ok=0;
+  equipments.forEach(function(e){var s=statusOf(e).key;if(s==="bad")bad++;else if(s==="warn")warn++;else ok++});
+  $("stTotal").textContent=equipments.length;$("stBad").textContent=bad;$("stWarn").textContent=warn;$("stOk").textContent=ok;
+  var sorted=equipments.slice().sort(function(a,b){return (statusOf(a).days==null?9999:statusOf(a).days)-(statusOf(b).days==null?9999:statusOf(b).days)});
+  var alerts=sorted.filter(function(e){return statusOf(e).key!=="ok"});
+  $("alerts").innerHTML=alerts.length?alerts.map(function(e){
+    var s=statusOf(e);
+    return '<div class="alert '+s.key+'"><div style="font-size:1.3rem">'+(s.key==="bad"?"🔴":"🟡")+'</div><div style="flex:1"><strong>'+esc(e.codigo)+" — "+esc(TYPES[e.tipo].label)+"</strong> · "+esc(e.local)+
+    '<div class="meta">Preventiva: '+fmtDate(nextPrev(e))+" ("+dueText(nextPrev(e))+") · Preditiva: "+fmtDate(nextPred(e))+" ("+dueText(nextPred(e))+")</div></div>"+
+    '<button class="btn small '+(s.key==="bad"?"accent":"")+'" onclick="selectEq(\''+e.id+'\');goChecklist()">Fazer agora</button></div>';
+  }).join(""):'<div class="oknote">✅ Nenhuma manutenção vencida ou vencendo nos próximos 7 dias.</div>';
+}
+
+function renderList(){
+  var q=($("search").value||"").toLowerCase(), fs=$("filterStatus").value, ft=$("filterType").value;
+  var list=equipments.filter(function(e){
+    var hay=(e.codigo+" "+e.cliente+" "+e.local+" "+e.fabricante+" "+e.modelo+" "+TYPES[e.tipo].label).toLowerCase();
+    return(!q||hay.indexOf(q)>-1)&&(!fs||statusOf(e).key===fs)&&(!ft||e.tipo===ft);
+  });
+  $("eqList").innerHTML=list.length?list.map(function(e){
+    var s=statusOf(e);
+    return '<article class="eq'+(e.id===selectedId?" selected":"")+'">'+
+    '<span class="badge '+s.key+'">'+esc(s.label)+'</span> '+(e.exemplo?'<span class="badge info">EXEMPLO</span>':"")+
+    "<h3>"+esc(e.codigo)+" · "+esc(TYPES[e.tipo].label)+"</h3>"+
+    '<p class="meta">'+esc([e.fabricante,e.modelo,e.capacidade].filter(Boolean).join(" · "))+"<br>"+esc([e.cliente,e.local].filter(Boolean).join(" — "))+"</p>"+
+    '<div class="due"><div>Próxima preventiva<b>'+fmtDate(nextPrev(e))+'</b>'+dueText(nextPrev(e))+" · a cada "+e.perPrev+" dias</div>"+
+    "<div>Próxima preditiva<b>"+fmtDate(nextPred(e))+"</b>"+dueText(nextPred(e))+" · a cada "+e.perPred+" dias</div></div>"+
+    '<div class="actions"><button class="btn small" onclick="selectEq(\''+e.id+'\')">Ver QR e detalhes</button>'+
+    '<button class="btn small accent" onclick="selectEq(\''+e.id+'\');goChecklist()">Checklist</button></div></article>';
+  }).join(""):'<p class="meta">Nenhum equipamento encontrado. Cadastre o primeiro na aba “Cadastrar”.</p>';
+}
+
+function setAppLink(v){appLink=(v||"").trim();renderDetail();var el=$("appLink");if(el)el.value=appLink;alertBox(appLink?"QR atualizado: agora ele abre o checklist deste equipamento.":"QR voltou a mostrar só os dados do equipamento.")}
+function qrPayload(e){
+  if(/^https?:\/\//i.test(appLink)){
+    var mini={c:e.codigo,t:e.tipo,f:(e.fabricante||"").slice(0,30),m:(e.modelo||"").slice(0,40),l:(e.local||"").slice(0,50),cl:(e.cliente||"").slice(0,40),up:e.ultPrev,pp:e.perPrev,ud:e.ultPred,pd:e.perPred};
+    try{return appLink.split("#")[0]+"#eq="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(mini)))))}catch(err){}
+  }
+  return "MANUTENCAO AR-CONDICIONADO\n"+e.codigo+" | "+TYPES[e.tipo].label+
+  "\n"+[e.fabricante,e.modelo].filter(Boolean).join(" ").slice(0,60)+
+  "\nLocal: "+String(e.local||"").slice(0,60)+
+  "\nPreventiva: "+fmtDate(nextPrev(e))+" (a cada "+e.perPrev+" dias)"+
+  "\nPreditiva: "+fmtDate(nextPred(e))+" (a cada "+e.perPred+" dias)";
+}
+function renderDetail(){
+  var e=byId(selectedId);
+  $("detailEmpty").classList.toggle("hidden",!!e);
+  $("detail").classList.toggle("hidden",!e);
+  if(!e)return;
+  var s=statusOf(e);
+  $("detailInfo").innerHTML='<span class="badge '+s.key+'">'+esc(s.label)+"</span><h3 style='margin-top:8px'>"+esc(e.codigo)+" · "+esc(TYPES[e.tipo].label)+"</h3>"+
+   '<p class="meta" style="line-height:1.7">'+
+   "<strong>Fabricante/modelo:</strong> "+esc([e.fabricante,e.modelo].filter(Boolean).join(" ")||"—")+"<br>"+
+   "<strong>Série:</strong> "+esc(e.serie||"—")+" · <strong>Capacidade:</strong> "+esc(e.capacidade||"—")+"<br>"+
+   "<strong>Cliente:</strong> "+esc(e.cliente||"—")+"<br><strong>Local:</strong> "+esc(e.local)+
+   (e.endereco?"<br><strong>Endereço:</strong> "+esc(e.endereco):"")+
+   "<br><strong>Última preventiva:</strong> "+fmtDate(e.ultPrev)+" → <strong>próxima "+fmtDate(nextPrev(e))+"</strong> ("+dueText(nextPrev(e))+")"+
+   "<br><strong>Última preditiva:</strong> "+fmtDate(e.ultPred)+" → <strong>próxima "+fmtDate(nextPred(e))+"</strong> ("+dueText(nextPred(e))+")"+
+   (e.obs?"<br><strong>Observações:</strong> "+esc(e.obs):"")+"</p>"+
+   (e.foto?'<img src="'+esc(e.foto)+'" alt="Foto do equipamento '+esc(e.codigo)+'" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-top:8px">':"");
+  $("qrTitle").textContent=e.codigo+" — "+TYPES[e.tipo].label;
+  $("qrCaption").innerHTML=esc(e.local)+"<br>Preventiva: "+fmtDate(nextPrev(e))+" · Preditiva: "+fmtDate(nextPred(e));
+  var box=$("qrBox"); box.innerHTML="";
+  if(window.QRCode){ try{ new QRCode(box,{text:qrPayload(e),width:180,height:180,correctLevel:QRCode.CorrectLevel.L}); }catch(err){ box.innerHTML=""; new QRCode(box,{text:e.codigo+" | "+TYPES[e.tipo].label+" | "+e.local,width:180,height:180,correctLevel:QRCode.CorrectLevel.L}); } }
+  else{ box.innerHTML='<div style="color:#10222e;font-weight:800;text-align:center">QR indisponível offline<br>'+esc(e.codigo)+"</div>"; }
+  var hist=historico.filter(function(h){return h.eqId===e.id}).slice().reverse();
+  $("history").innerHTML=hist.length?hist.map(function(h){
+    var nok=h.itens.filter(function(i){return i.status==="Não OK"}).length;
+    return '<div class="checkitem"><strong>'+esc(h.tipo)+" — "+fmtDate(h.data)+"</strong> · Técnico: "+esc(h.tecnico||"—")+
+    '<div class="meta">'+h.itens.length+" itens verificados · "+nok+" não OK"+(h.fotos&&h.fotos.length?" · "+h.fotos.length+" foto(s)":"")+
+    (h.servicos?"<br>Serviços: "+esc(h.servicos):"")+(h.pendencias?"<br>Pendências: "+esc(h.pendencias):"")+"</div></div>";
+  }).join(""):'<p class="meta">Nenhuma manutenção registrada ainda neste equipamento. Abra o checklist para registrar a primeira.</p>';
+}
+function selectEq(id){selectedId=id;renderList();renderDetail();syncSelects();$("detailCard").scrollIntoView({behavior:"smooth",block:"start"})}
+function syncSelects(){
+  var opts=equipments.map(function(e){return '<option value="'+e.id+'">'+esc(e.codigo+" · "+TYPES[e.tipo].label+" · "+e.local)+"</option>"}).join("");
+  $("cEquip").innerHTML=opts||'<option value="">Nenhum equipamento</option>';
+  $("rEquip").innerHTML=opts||'<option value="">Nenhum equipamento</option>';
+  $("aEquip").innerHTML='<option value="">— descrever manualmente —</option>'+opts;
+  if(selectedId){$("cEquip").value=selectedId;$("rEquip").value=selectedId}
+}
+function renderAll(){renderStatsAlerts();renderList();renderDetail();syncSelects()}
+
+function baixarQR(){
+  var e=byId(selectedId); if(!e)return;
+  var canvas=document.querySelector("#qrBox canvas"), img=document.querySelector("#qrBox img");
+  var src=canvas?canvas.toDataURL("image/png"):(img?img.src:"");
+  if(!src){alertBox("QR ainda carregando. Aguarde um instante e tente de novo.");return}
+  var c=document.createElement("canvas");c.width=640;c.height=820;var x=c.getContext("2d");
+  x.fillStyle="#ffffff";x.fillRect(0,0,640,820);x.fillStyle="#075e75";x.fillRect(0,0,640,92);
+  x.fillStyle="#fff";x.font="bold 34px Arial";x.textAlign="center";x.fillText("MANUTENÇÃO AR-CONDICIONADO",320,58);
+  var im=new Image();
+  im.onload=function(){
+    x.drawImage(im,110,130,420,420);x.fillStyle="#10222e";x.font="bold 40px Arial";
+    x.fillText(e.codigo+" · "+TYPES[e.tipo].label,320,610);x.font="28px Arial";
+    x.fillText(e.local.slice(0,38),320,655);
+    x.fillText("Preventiva: "+fmtDate(nextPrev(e)),320,705);
+    x.fillText("Preditiva: "+fmtDate(nextPred(e)),320,750);
+    var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="etiqueta-qr-"+e.codigo+".png";a.click();
+  };
+  im.src=src;
+}
+function copiarDadosQR(){
+  var e=byId(selectedId); if(!e)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(qrPayload(e));
+  alertBox("Dados do QR copiados.");
+}
+function alertBox(msg){
+  var t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;left:14px;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;background:#10222e;color:#fff;padding:14px 16px;border-radius:12px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.3)";document.body.appendChild(t)}
+  t.textContent=msg;t.style.display="block";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},4200);
+}
+
+function limparForm(){
+  editingId=null;$("eqForm").reset();$("formTitle").textContent="Cadastrar equipamento";
+  $("fUltPrev").value=dOffset(0);$("fUltPred").value=dOffset(0);syncPeriod();
+}
+function editarSelecionado(){
+  var e=byId(selectedId); if(!e)return; editingId=e.id;
+  $("formTitle").textContent="Editar "+e.codigo;
+  $("fCodigo").value=e.codigo;$("fTipo").value=e.tipo;$("fFabricante").value=e.fabricante;$("fModelo").value=e.modelo;
+  $("fSerie").value=e.serie;$("fCapacidade").value=e.capacidade;$("fCliente").value=e.cliente;$("fLocal").value=e.local;
+  $("fEndereco").value=e.endereco;$("fResponsavel").value=e.responsavel;$("fInstalacao").value=e.instalacao;$("fManual").value=e.manual;
+  $("fUltPrev").value=e.ultPrev;$("fPerPrev").value=e.perPrev;$("fUltPred").value=e.ultPred;$("fPerPred").value=e.perPred;$("fObs").value=e.obs;
+  showView("cadastro");
+}
+var deleteArmed=false;
+function excluirSelecionado(){
+  var e=byId(selectedId); if(!e)return;
+  if(!deleteArmed){deleteArmed=true;alertBox("Toque em Excluir de novo para confirmar a exclusão de "+e.codigo+".");setTimeout(function(){deleteArmed=false},4000);return}
+  deleteArmed=false;
+  equipments=equipments.filter(function(x){return x.id!==e.id});
+  historico=historico.filter(function(h){return h.eqId!==e.id});
+  selectedId=equipments.length?equipments[0].id:null; renderAll();
+}
+function readFileData(file,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(file)}
+
+$("eqForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var finish=function(foto){
+    var data={codigo:$("fCodigo").value.trim(),tipo:$("fTipo").value,fabricante:$("fFabricante").value.trim(),
+      modelo:$("fModelo").value.trim(),serie:$("fSerie").value.trim(),capacidade:$("fCapacidade").value.trim(),
+      cliente:$("fCliente").value.trim(),local:$("fLocal").value.trim(),endereco:$("fEndereco").value.trim(),
+      responsavel:$("fResponsavel").value.trim(),instalacao:$("fInstalacao").value,manual:$("fManual").value.trim(),
+      ultPrev:$("fUltPrev").value||dOffset(0),perPrev:Number($("fPerPrev").value)||90,
+      ultPred:$("fUltPred").value||dOffset(0),perPred:Number($("fPerPred").value)||180,obs:$("fObs").value.trim()};
+    if(editingId){var e=byId(editingId);Object.assign(e,data);if(foto)e.foto=foto;e.exemplo=false;selectedId=e.id;}
+    else{data.id="e"+Date.now();data.foto=foto||"";equipments.unshift(data);selectedId=data.id;}
+    limparForm();renderAll();showView("painel");
+    setTimeout(function(){$("detailCard").scrollIntoView({behavior:"smooth"})},150);
+  };
+  var f=$("fFoto").files[0];
+  if(f)readFileData(f,finish);else finish("");
+});
+
+/* ---------- CHECKLIST ---------- */
+var BASE=[
+ ["Segurança e inspeção visual",["Desligar e bloquear a energia antes de abrir o equipamento (LOTO)","Estado geral, fixações, suportes e vibração anormal","Sinais de vazamento de óleo/refrigerante e corrosão","Plaqueta legível: modelo, série, gás e carga conferidos"]],
+ ["Limpeza e fluxo de ar",["Filtros de ar limpos ou substituídos","Serpentina evaporadora limpa e aletas sem amassamento","Serpentina condensadora limpa, sem obstrução de ar","Ventilador/turbina limpo, sem ruído e sem folga","Vazão de ar e distribuição no ambiente adequadas"]],
+ ["Elétrica e comandos",["Tensão de alimentação dentro da faixa do fabricante","Corrente do compressor e dos ventiladores medida","Bornes, cabos e contatores sem aquecimento ou folga","Capacitores, sensores e placas sem anomalia","Controle remoto / termostato / comando testado","Proteções: disjuntor, relé térmico e aterramento"]],
+ ["Circuito frigorífico",["Pressões de sucção e descarga dentro do esperado","Superaquecimento (superheat) e sub-resfriamento conferidos","Sem gelo anormal na serpentina ou na linha de sucção","Isolamento térmico das tubulações íntegro","Válvulas de serviço e conexões sem vazamento"]],
+ ["Drenagem",["Bandeja de dreno limpa, sem lodo","Dreno desobstruído e com caimento correto","Teste de escoamento de água realizado","Sem vazamento de água no ambiente"]],
+ ["Testes finais",["Equipamento liga, gela/aquece e desliga normalmente","Temperatura de insuflamento e retorno medidas (delta T)","Ruídos e vibrações dentro do normal","Área limpa e cliente orientado sobre o uso"]]
+];
+var SPECIFIC={
+ split:["Defletores e swing funcionando","Unidade externa: hélice, grade e suporte firmes","Mangueira de dreno sem estrangulamento"],
+ cassete:["Bomba de dreno testada","Painel e grelha do forro bem fixados","Boia de nível do dreno funcionando"],
+ piso:["Bandeja e dreno conferidos (risco de gotejamento)","Direcionadores de ar ajustados"],
+ fancoil:["Válvula de água gelada (2/3 vias) atuando","Atuador motorizado responde ao comando","Serpentina de água sem vazamento e purgada (sem ar)","Sifão do dreno e bandeja sem transbordamento","Termostato/Controlador do ambiente calibrado"],
+ chiller:["Nível e estado do óleo do compressor","Filtro secador e visor de líquido conferidos","Pressões de óleo e diferenciais dentro do manual","Válvula de expansão eletrônica / EXV atuando","Condensador: incrustação, fluxo de água/ar e approach","Evaporador: fluxo, delta T da água gelada e setpoint","Alarmes e histórico de falhas do controlador revisados","Vazamento de refrigerante pesquisado com detector"],
+ vrf:["Histórico de códigos de erro da unidade externa","Comunicação entre unidades internas e externa","Endereçamento das unidades conferido","Carga de refrigerante e válvulas de expansão (EEV)"],
+ rooftop:["Correias: tensão, desgaste e alinhamento das polias","Mancais lubrificados e sem folga","Vedação de dutos e da carcaça contra chuva","Dampers de ar externo / retorno atuando"],
+ torre:["Enchimento e bicos aspersores sem entupimento","Nível da bacia e boia de reposição","Qualidade da água: tratamento, sólidos e purga","Ventilador da torre: correia, vibração e corrente","Bombas: selo mecânico, vazamento e vibração"],
+ outro:["Itens específicos do fabricante conferidos no manual"]
+};
+var PREDITIVA=["Termografia de quadro elétrico, bornes e contatores","Análise de vibração de compressor, ventiladores e bombas","Tendência de pressões, temperaturas e corrente comparada à visita anterior","Pesquisa de vazamento com detector eletrônico / ultrassom","Análise de óleo (chiller/compressor) quando aplicável","Medição de isolamento elétrico do motor","Registro fotográfico comparativo dos pontos críticos"];
+var CORRETIVA=["Sintoma confirmado e reproduzido","Causa raiz identificada e registrada","Peça/componente substituído registrado (código e garantia)","Gás recolhido/completado conforme procedimento, sem liberação","Teste completo pós-reparo por no mínimo 15 minutos","Cliente informado da causa e de como evitar recorrência"];
+var MEDICOES=["Temp. retorno (°C)","Temp. insuflamento (°C)","Pressão sucção (psi)","Pressão descarga (psi)","Corrente compressor (A)","Tensão (V)","Superheat (K)","Sub-resfriamento (K)","Temp. água gelada ida/volta (°C)"];
+
+function checklistGroups(e,tipo){
+  var groups=BASE.map(function(g){return[g[0],g[1].slice()]});
+  groups.splice(4,0,["Itens específicos — "+TYPES[e.tipo].label,(SPECIFIC[e.tipo]||SPECIFIC.outro).slice()]);
+  if(tipo==="Preditiva")groups.push(["Manutenção preditiva",PREDITIVA.slice()]);
+  if(tipo==="Corretiva")groups.push(["Manutenção corretiva",CORRETIVA.slice()]);
+  return groups;
+}
+function goChecklist(){showView("checklist")}
+function renderChecklist(){
+  var e=byId($("cEquip").value||selectedId);
+  if(!e){$("checkLead").textContent="Cadastre um equipamento primeiro.";$("checkGroups").innerHTML="";return}
+  selectedId=e.id;$("cEquip").value=e.id;
+  if(!$("cData").value)$("cData").value=dOffset(0);
+  $("checkLead").innerHTML="Checklist de <strong>"+esc(e.codigo)+" · "+esc(TYPES[e.tipo].label)+"</strong> — "+esc(e.local)+". Marque cada item: OK, Atenção, Não OK ou N/A.";
+  var groups=checklistGroups(e,$("cTipo").value);
+  $("checkGroups").innerHTML=groups.map(function(g,gi){
+    return '<div class="card"><h3>'+esc(g[0])+"</h3>"+g[1].map(function(item,ii){
+      var key=gi+"-"+ii, st=checkState[key]||"";
+      var btns=["OK","Atenção","Não OK","N/A"].map(function(s){
+        var cls=s==="OK"?"on-ok":s==="Atenção"?"on-at":s==="Não OK"?"on-nok":"on-na";
+        return '<button type="button" class="'+(st===s?cls:"")+'" onclick="setCheck(\''+key+'\',\''+s+'\')">'+s+"</button>";
+      }).join("");
+      return '<div class="checkitem"><p>'+esc(item)+'</p><div class="seg">'+btns+"</div></div>";
+    }).join("")+"</div>";
+  }).join("");
+  $("medicoes").innerHTML=MEDICOES.map(function(m,i){
+    return '<label>'+esc(m)+'<input id="med'+i+'" inputmode="decimal" placeholder="—"></label>';
+  }).join("");
+  updateProgress(groups);
+}
+function setCheck(key,st){checkState[key]=st;renderChecklistKeep()}
+function renderChecklistKeep(){
+  var meds=MEDICOES.map(function(_,i){var el=$("med"+i);return el?el.value:""});
+  renderChecklist();
+  meds.forEach(function(v,i){if($("med"+i))$("med"+i).value=v});
+}
+function updateProgress(groups){
+  var total=0,done=0;
+  (groups||[]).forEach(function(g,gi){g[1].forEach(function(_,ii){total++;if(checkState[gi+"-"+ii])done++})});
+  var pct=total?Math.round(done/total*100):0;
+  $("progBar").style.width=pct+"%";
+  $("progText").textContent=done+" de "+total+" itens marcados ("+pct+"%)";
+}
+function limparChecklist(){checkState={};checkPhotos=[];$("photoPrev").innerHTML="";$("cFotos").value="";renderChecklist()}
+$("cFotos").addEventListener("change",function(){
+  checkPhotos=[];
+  Array.prototype.forEach.call(this.files,function(f){
+    readFileData(f,function(data){checkPhotos.push({name:f.name,data:data});renderPhotoPrev()});
+  });
+});
+function renderPhotoPrev(){
+  $("photoPrev").innerHTML=checkPhotos.map(function(p){
+    return '<figure><img src="'+esc(p.data)+'" alt="Foto anexada '+esc(p.name)+'"><figcaption>'+esc(p.name)+"</figcaption></figure>";
+  }).join("");
+}
+function concluirChecklist(){
+  var e=byId($("cEquip").value); if(!e)return;
+  var tipo=$("cTipo").value,data=$("cData").value||dOffset(0);
+  var groups=checklistGroups(e,tipo),itens=[];
+  groups.forEach(function(g,gi){g[1].forEach(function(item,ii){
+    itens.push({grupo:g[0],item:item,status:checkState[gi+"-"+ii]||"Não verificado"});
+  })});
+  var meds={};MEDICOES.forEach(function(m,i){var v=$("med"+i).value.trim();if(v)meds[m]=v});
+  historico.push({eqId:e.id,data:data,tipo:tipo,tecnico:$("cTecnico").value.trim(),os:$("cOS").value.trim(),
+    acomp:$("cAcomp").value.trim(),itens:itens,medicoes:meds,servicos:$("cServicos").value.trim(),
+    pendencias:$("cPendencias").value.trim(),fotos:checkPhotos.slice()});
+  if(tipo==="Preventiva")e.ultPrev=data;
+  if(tipo==="Preditiva")e.ultPred=data;
+  selectedId=e.id;renderAll();
+  var nok=itens.filter(function(i){return i.status==="Não OK"}).length;
+  $("checkMsg").innerHTML='<div class="oknote">✅ '+esc(tipo)+" registrada em "+fmtDate(data)+" para "+esc(e.codigo)+
+   (nok?". Atenção: "+nok+" item(ns) Não OK — registre a pendência e o retorno.":"")+
+   "<br>Próxima preventiva: <strong>"+fmtDate(nextPrev(e))+"</strong> · Próxima preditiva: <strong>"+fmtDate(nextPred(e))+"</strong>"+
+   '<div class="actions"><button class="btn accent" onclick="gerarPDFEquipamento()">Baixar relatório em PDF com fotos</button>'+
+   '<button class="btn ghost" onclick="showView(\'painel\')">Voltar ao painel de avisos</button></div></div>';
+  checkState={};checkPhotos=[];$("photoPrev").innerHTML="";$("cFotos").value="";
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+/* ---------- ASSISTENTE / MANUAL ---------- */
+function manualQuery(fab,mod,tipo){
+  return [fab,mod,TYPES[tipo].label,"manual de instalação manutenção PDF fabricante"].filter(Boolean).join(" ");
+}
+function openManual(fab,mod,tipo,manualUrl){
+  if(manualUrl&&/^https?:\/\//i.test(manualUrl)){window.open(manualUrl,"_blank","noopener");return}
+  var q=encodeURIComponent(manualQuery(fab,mod,tipo));
+  window.open("https://www.google.com/search?q="+q,"_blank");
+}
+function buscarManual(){var e=byId(selectedId);if(e)openManual(e.fabricante,e.modelo,e.tipo,e.manual)}
+function buscarManualAssistente(){
+  var e=byId($("aEquip").value);
+  if(e)openManual(e.fabricante,e.modelo,e.tipo,e.manual);
+  else openManual($("aFabricante").value.trim(),$("aModelo").value.trim(),$("aTipo").value,"");
+}
+var DIAG=[
+ {k:["não gela","nao gela","fraco","não refrigera","nao refrigera"],t:"Baixo rendimento / não gela",c:["Filtro ou serpentina sujos restringindo o ar","Baixa carga de refrigerante por vazamento","Condensadora obstruída ou ventilador externo fraco","Sensor de temperatura / placa com leitura errada"],v:["Delta T retorno x insuflamento","Pressões e superheat/sub-resfriamento","Corrente do compressor x plaqueta","Pesquisa de vazamento antes de completar gás"]},
+ {k:["congela","gelo","frost"],t:"Congelamento da serpentina",c:["Pouco fluxo de ar (filtro sujo, turbina suja, duto obstruído)","Baixa carga de refrigerante","Sensor de degelo/serpentina defeituoso"],v:["Fluxo de ar e estado do filtro/turbina","Pressão de sucção e superheat","Funcionamento do ventilador interno"]},
+ {k:["vaza água","vazando água","pinga","goteja","transborda"],t:"Vazamento de água / dreno",c:["Dreno entupido ou sem caimento","Bandeja trincada ou com lodo","Bomba de dreno ou boia defeituosa (cassete/fan coil)","Falta de sifão ou isolamento da tubulação suando"],v:["Teste de escoamento com água","Bomba de dreno e boia","Isolamento das linhas de cobre"]},
+ {k:["barulho","ruído","ruido","vibra","treme"],t:"Ruído / vibração",c:["Rolamento ou bucha do ventilador","Hélice desbalanceada ou encostando","Compressor com coxins ressecados","Tubulação encostando na carcaça"],v:["Vibração nos mancais e na base","Fixações e coxins","Folga da hélice/turbina"]},
+ {k:["desarma","disjuntor","desliga sozinho","queima fusível"],t:"Desarme elétrico",c:["Compressor com partida pesada ou travado","Capacitor fraco","Curto ou fuga para a carcaça","Bitola/disjuntor inadequados"],v:["Corrente de partida e de regime","Capacitância medida","Isolamento elétrico do motor"]},
+ {k:["pressão alta","alta pressão","hp","alarme"],t:"Alta pressão / alarme",c:["Condensador sujo ou sem fluxo de ar/água","Excesso de refrigerante","Ventilador/bomba do condensador parado","Gases não condensáveis no circuito"],v:["Limpeza e fluxo do condensador","Pressão de descarga x manual","Funcionamento de ventiladores e bombas"]},
+ {k:["vazamento de gás","perde gás","perde gas","sem gás"],t:"Vazamento de refrigerante",c:["Porcas flare e válvulas de serviço","Serpentina com corrosão","Soldas e conexões"],v:["Detector eletrônico e teste com nitrogênio","Nunca só completar: localizar, reparar e fazer vácuo","Registrar quantidade e tipo de gás"]}
+];
+function analisar(){
+  var e=byId($("aEquip").value);
+  var tipo=e?e.tipo:$("aTipo").value;
+  var fab=e?e.fabricante:$("aFabricante").value.trim();
+  var mod=e?e.modelo:$("aModelo").value.trim();
+  var sint=($("aSintoma").value||"").toLowerCase();
+  var found=DIAG.filter(function(d){return d.k.some(function(k){return sint.indexOf(k)>-1})});
+  var t=TYPES[tipo];
+  var html='<div class="card" style="box-shadow:none;margin:0"><h3>Análise — '+esc(t.label)+(fab||mod?" · "+esc([fab,mod].filter(Boolean).join(" ")):"")+"</h3>";
+  if(found.length){
+    found.forEach(function(d){
+      html+="<p><strong>"+esc(d.t)+"</strong></p><p class='meta' style='margin:0'>Causas mais prováveis:</p><ul class='tight'>"+
+       d.c.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+"</ul><p class='meta' style='margin:0'>Verificar primeiro:</p><ul class='tight'>"+
+       d.v.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+"</ul>";
+    });
+  }else{
+    html+='<p class="meta">Descreva o sintoma com mais detalhe (não gela, congela, vaza água, barulho, desarma, pressão alta, perde gás) para um diagnóstico direcionado. Enquanto isso, siga o plano de manutenção abaixo e o checklist do equipamento.</p>';
+  }
+  html+="<p><strong>Plano para manter este sistema melhor</strong></p><ul class='tight'>"+
+   "<li>Preventiva a cada <strong>"+t.prev+" dias</strong> e preditiva a cada <strong>"+t.pred+" dias</strong> (ajuste conforme ambiente e manual).</li>"+
+   "<li>"+esc(t.hint)+"</li>"+
+   "<li>Registrar pressões, corrente e delta T a cada visita para enxergar a tendência antes da quebra.</li>"+
+   "<li>Fotografar plaqueta, serpentina e pontos críticos e anexar no checklist.</li></ul>"+
+   '<p class="meta">Busca do manual oficial: <strong>'+esc(manualQuery(fab,mod,tipo))+"</strong></p>"+
+   '<div class="actions"><button class="btn accent" onclick="buscarManualAssistente()">Abrir busca do manual do fabricante</button>'+
+   (e?'<button class="btn ghost" onclick="selectEq(\''+e.id+'\');goChecklist()">Abrir checklist deste equipamento</button>':"")+"</div></div>";
+  $("assistenteOut").innerHTML=html;
+}
+$("aEquip").addEventListener("change",function(){
+  var e=byId(this.value); if(!e)return;
+  $("aTipo").value=e.tipo;$("aFabricante").value=e.fabricante;$("aModelo").value=e.modelo;
+});
+
+/* ---------- PDF ---------- */
+function pdfDoc(){ if(!window.jspdf) return null; return new window.jspdf.jsPDF({unit:"mm",format:"a4"}); }
+function pdfHeader(doc,title,sub){
+  doc.setFillColor(7,94,117);doc.rect(0,0,210,26,"F");
+  doc.setTextColor(255,255,255);doc.setFontSize(15);doc.setFont("helvetica","bold");
+  doc.text(title,14,12);doc.setFontSize(10);doc.setFont("helvetica","normal");doc.text(sub,14,19);
+  doc.setTextColor(16,34,46);return 34;
+}
+function pdfLines(doc,y,lines,size){
+  doc.setFontSize(size||10.5);
+  lines.forEach(function(l){
+    var wrapped=doc.splitTextToSize(String(l),182);
+    wrapped.forEach(function(w){ if(y>282){doc.addPage();y=16} doc.text(w,14,y);y+=5.2; });
+  });
+  return y;
+}
+function gerarPDFEquipamento(){
+  var e=byId($("rEquip").value||selectedId);
+  if(!e){$("pdfMsg").innerHTML='<div class="notice">Cadastre um equipamento primeiro.</div>';return}
+  var doc=pdfDoc();
+  if(!doc){$("pdfMsg").innerHTML='<div class="notice">Gerador de PDF não carregou (sem internet?). Conecte e tente de novo.</div>';return}
+  var y=pdfHeader(doc,"Relatório de manutenção — "+e.codigo,TYPES[e.tipo].label+" · gerado em "+new Date().toLocaleDateString("pt-BR"));
+  y=pdfLines(doc,y,[
+    "Cliente: "+(e.cliente||"-")+"    Local: "+e.local+(e.endereco?"    Endereço: "+e.endereco:""),
+    "Fabricante/modelo: "+([e.fabricante,e.modelo].filter(Boolean).join(" ")||"-")+"    Série: "+(e.serie||"-")+"    Capacidade: "+(e.capacidade||"-"),
+    "Responsável: "+(e.responsavel||"-")+"    Instalação: "+fmtDate(e.instalacao),
+    "",
+    "PERIODICIDADE E PRÓXIMAS MANUTENÇÕES",
+    "Preventiva: a cada "+e.perPrev+" dias · última "+fmtDate(e.ultPrev)+" · próxima "+fmtDate(nextPrev(e))+" ("+dueText(nextPrev(e))+")",
+    "Preditiva: a cada "+e.perPred+" dias · última "+fmtDate(e.ultPred)+" · próxima "+fmtDate(nextPred(e))+" ("+dueText(nextPred(e))+")",
+    e.obs?"Observações: "+e.obs:"",
+    ""
+  ]);
+  var hist=historico.filter(function(h){return h.eqId===e.id}).slice().reverse();
+  if(!hist.length){ y=pdfLines(doc,y,["Nenhum checklist concluído registrado ainda para este equipamento."]); }
+  hist.forEach(function(h,idx){
+    y=pdfLines(doc,y,["","MANUTENÇÃO "+(idx+1)+" — "+h.tipo.toUpperCase()+" · "+fmtDate(h.data),
+      "Técnico: "+(h.tecnico||"-")+(h.os?" · OS: "+h.os:"")+(h.acomp?" · Acompanhante: "+h.acomp:"")]);
+    var grupo="";
+    h.itens.forEach(function(i){
+      if(i.grupo!==grupo){grupo=i.grupo;y=pdfLines(doc,y,["  "+grupo],10.5)}
+      y=pdfLines(doc,y,["    ["+i.status+"] "+i.item],9.5);
+    });
+    var meds=Object.keys(h.medicoes||{});
+    if(meds.length)y=pdfLines(doc,y,["Medições: "+meds.map(function(m){return m+" = "+h.medicoes[m]}).join(" · ")]);
+    if(h.servicos)y=pdfLines(doc,y,["Serviços executados: "+h.servicos]);
+    if(h.pendencias)y=pdfLines(doc,y,["Pendências/recomendações: "+h.pendencias]);
+    (h.fotos||[]).forEach(function(p){
+      if(y>200){doc.addPage();y=16}
+      try{doc.addImage(p.data,"JPEG",14,y,86,64);}catch(err){try{doc.addImage(p.data,"PNG",14,y,86,64)}catch(e2){}}
+      y+=68; y=pdfLines(doc,y,["Foto: "+p.name],8.5);
+    });
+  });
+  if(e.foto){ if(y>200){doc.addPage();y=16} try{doc.addImage(e.foto,"JPEG",14,y,86,64)}catch(err){} y+=68; }
+  y=pdfLines(doc,y,["","Assinatura do técnico: ________________________________   Assinatura do cliente: ________________________________"]);
+  doc.save("relatorio-"+e.codigo+".pdf");
+  $("pdfMsg").innerHTML='<div class="oknote">✅ PDF de '+esc(e.codigo)+" gerado e baixado.</div>";
+}
+function gerarPDFGeral(){
+  var doc=pdfDoc(); if(!doc)return;
+  var y=pdfHeader(doc,"Relatório geral de manutenções","Equipamentos, periodicidade e vencimentos · "+new Date().toLocaleDateString("pt-BR"));
+  var sorted=equipments.slice().sort(function(a,b){return (statusOf(a).days==null?9999:statusOf(a).days)-(statusOf(b).days==null?9999:statusOf(b).days)});
+  sorted.forEach(function(e){
+    var s=statusOf(e);
+    y=pdfLines(doc,y,["",
+      e.codigo+" · "+TYPES[e.tipo].label+" · "+(e.cliente||"-")+" · "+e.local+"  ["+s.label+"]",
+      "  Preventiva a cada "+e.perPrev+" dias · próxima "+fmtDate(nextPrev(e))+" ("+dueText(nextPrev(e))+")",
+      "  Preditiva a cada "+e.perPred+" dias · próxima "+fmtDate(nextPred(e))+" ("+dueText(nextPred(e))+")",
+      "  Fabricante/modelo: "+([e.fabricante,e.modelo].filter(Boolean).join(" ")||"-")+" · Série: "+(e.serie||"-")]);
+  });
+  doc.save("relatorio-geral-manutencoes.pdf");
+  $("pdfMsg").innerHTML='<div class="oknote">✅ PDF geral gerado e baixado.</div>';
+}
+
+/* ---------- BACKUP ---------- */
+function exportarBackup(){
+  var blob=new Blob([JSON.stringify({equipments:equipments,history:historico},null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="backup-manutencao-ar-condicionado.json";a.click();
+  $("backupMsg").innerHTML='<div class="oknote">✅ Backup exportado. Guarde o arquivo para importar depois.</div>';
+}
+function sStr(v){return typeof v==="string"?v.slice(0,500):""}
+function sImg(v){return (typeof v==="string"&&/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v))?v:""}
+function sDate(v){return (typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v))?v:""}
+function sNum(v,d){var n=Number(v);return (isFinite(n)&&n>=1&&n<=1095)?Math.round(n):d}
+function sanitizeEquipments(list,idMap){
+  return list.slice(0,500).filter(function(e){return e&&typeof e==="object"}).map(function(e,i){
+    var id="imp"+Date.now()+"_"+i; idMap[String(e.id)]=id;
+    var tipo=TYPES[e.tipo]?e.tipo:"outro";
+    return{id:id,codigo:sStr(e.codigo)||("EQ-"+(i+1)),tipo:tipo,fabricante:sStr(e.fabricante),modelo:sStr(e.modelo),
+      serie:sStr(e.serie),capacidade:sStr(e.capacidade),cliente:sStr(e.cliente),local:sStr(e.local),
+      endereco:sStr(e.endereco),responsavel:sStr(e.responsavel),instalacao:sDate(e.instalacao),
+      manual:/^https?:\/\//i.test(sStr(e.manual))?sStr(e.manual):"",
+      ultPrev:sDate(e.ultPrev),perPrev:sNum(e.perPrev,TYPES[tipo].prev),
+      ultPred:sDate(e.ultPred),perPred:sNum(e.perPred,TYPES[tipo].pred),
+      obs:sStr(e.obs),foto:sImg(e.foto),exemplo:false};
+  });
+}
+function sanitizeHistory(list,idMap){
+  return list.slice(0,2000).filter(function(h){return h&&typeof h==="object"&&idMap[String(h.eqId)]}).map(function(h){
+    var meds={};
+    if(h.medicoes&&typeof h.medicoes==="object")Object.keys(h.medicoes).slice(0,30).forEach(function(k){meds[sStr(k)]=sStr(h.medicoes[k])});
+    return{eqId:idMap[String(h.eqId)],data:sDate(h.data),tipo:["Preventiva","Preditiva","Corretiva"].indexOf(h.tipo)>-1?h.tipo:"Preventiva",
+      tecnico:sStr(h.tecnico),os:sStr(h.os),acomp:sStr(h.acomp),
+      itens:Array.isArray(h.itens)?h.itens.slice(0,200).map(function(i){return{grupo:sStr(i&&i.grupo),item:sStr(i&&i.item),status:sStr(i&&i.status)}}):[],
+      medicoes:meds,servicos:sStr(h.servicos),pendencias:sStr(h.pendencias),
+      fotos:Array.isArray(h.fotos)?h.fotos.slice(0,30).map(function(p){return{name:sStr(p&&p.name),data:sImg(p&&p.data)}}).filter(function(p){return p.data}):[]};
+  });
+}
+$("importFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      var idMap={};
+      if(Array.isArray(d.equipments))equipments=sanitizeEquipments(d.equipments,idMap);
+      if(Array.isArray(d.history))historico=sanitizeHistory(d.history,idMap);
+      selectedId=equipments.length?equipments[0].id:null;renderAll();
+      $("backupMsg").innerHTML='<div class="oknote">✅ Backup importado: '+equipments.length+" equipamento(s).</div>";
+    }catch(err){$("backupMsg").innerHTML='<div class="notice">Arquivo inválido. Selecione o backup exportado por este app.</div>';}
+  };
+  r.readAsText(f);
+});
+
+/* ---------- INIT ---------- */
+fillTypeSelects();
+$("fUltPrev").value=dOffset(0);$("fUltPred").value=dOffset(0);syncPeriod();
+$("fTipo").addEventListener("change",syncPeriod);
+$("search").addEventListener("input",renderList);
+$("filterStatus").addEventListener("change",renderList);
+$("filterType").addEventListener("change",renderList);
+$("cEquip").addEventListener("change",function(){checkState={};renderChecklist()});
+$("cTipo").addEventListener("change",function(){checkState={};renderChecklist()});
+$("rEquip").addEventListener("change",function(){selectedId=this.value;renderList();renderDetail()});
+renderAll();
+(function(){
+  try{
+    var m=(location.hash||"").match(/#eq=([^&]+)/);
+    if(!m)return;
+    var raw=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+    var obj=raw.c?{codigo:raw.c,tipo:raw.t,fabricante:raw.f,modelo:raw.m,local:raw.l,cliente:raw.cl,ultPrev:raw.up,perPrev:raw.pp,ultPred:raw.ud,perPred:raw.pd}:raw;
+    var idMap={}, list=sanitizeEquipments([obj],idMap);
+    if(!list.length)return;
+    var incoming=list[0];
+    var existing=equipments.filter(function(e){return e.codigo===incoming.codigo})[0];
+    if(existing){incoming.id=existing.id;equipments[equipments.indexOf(existing)]=incoming;}
+    else equipments.unshift(incoming);
+    selectedId=incoming.id;renderAll();showView("checklist");
+    alertBox("Equipamento "+incoming.codigo+" aberto pelo QR. Checklist pronto.");
+  }catch(err){}
+})();
+</script>
+
+<div id="printArea"></div>
+<script>
+/* Celular: salvar automaticamente neste aparelho + relatório sem internet */
+(function(){
+ var KEY="manutencao-ac-qr-v1";
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({equipments:equipments,history:historico,appLink:appLink,selectedId:selectedId}))}catch(e){}}
+ function load(){
+   try{
+     var d=JSON.parse(localStorage.getItem(KEY)||"null");
+     if(d&&Array.isArray(d.equipments)&&d.equipments.length){
+       var idMap={}; equipments=sanitizeEquipments(d.equipments,idMap);
+       historico=Array.isArray(d.history)?sanitizeHistory(d.history,idMap):[];
+       appLink=typeof d.appLink==="string"?d.appLink:"";
+       selectedId=equipments[0].id; renderAll();
+       var el=document.getElementById("appLink"); if(el)el.value=appLink;
+     }
+   }catch(e){}
+ }
+ load();
+ document.addEventListener("click",function(){setTimeout(save,80)},true);
+ document.addEventListener("change",function(){setTimeout(save,80)},true);
+ document.addEventListener("input",function(){setTimeout(save,300)},true);
+ window.addEventListener("beforeunload",save);
+ setInterval(save,5000); save();
+
+ function printHTML(title,body){
+   var a=document.getElementById("printArea");
+   a.innerHTML="<h1>"+esc(title)+"</h1><p>Gerado em "+new Date().toLocaleString("pt-BR")+"</p>"+body+
+   "<p style='margin-top:36px'>Assinatura do técnico: ________________________________&nbsp;&nbsp; Assinatura do cliente: ________________________________</p>"+
+   "<p><button onclick='window.print()' style='font-size:18px;padding:14px 20px'>Salvar em PDF / Imprimir</button></p>";
+   a.style.display="block"; a.scrollIntoView();
+   setTimeout(function(){try{window.print()}catch(e){}},350);
+   document.getElementById("pdfMsg").innerHTML='<div class="oknote">✅ Relatório pronto abaixo. Na tela de impressão, escolha <strong>Salvar como PDF</strong>.</div>';
+ }
+ window.gerarPDFEquipamento=function(){
+   var e=byId(document.getElementById("rEquip").value||selectedId);
+   if(!e){document.getElementById("pdfMsg").innerHTML='<div class="notice">Cadastre um equipamento primeiro.</div>';return}
+   var hist=historico.filter(function(h){return h.eqId===e.id}).slice().reverse();
+   var body="<h2>"+esc(e.codigo)+" · "+esc(TYPES[e.tipo].label)+"</h2>"+
+   "<p><b>Cliente:</b> "+esc(e.cliente||"-")+"<br><b>Local:</b> "+esc(e.local)+"<br><b>Fabricante/modelo:</b> "+esc([e.fabricante,e.modelo].filter(Boolean).join(" ")||"-")+
+   "<br><b>Série:</b> "+esc(e.serie||"-")+" · <b>Capacidade:</b> "+esc(e.capacidade||"-")+"</p>"+
+   "<p><b>Preventiva:</b> a cada "+e.perPrev+" dias · última "+fmtDate(e.ultPrev)+" · próxima <b>"+fmtDate(nextPrev(e))+"</b> ("+dueText(nextPrev(e))+")<br>"+
+   "<b>Preditiva:</b> a cada "+e.perPred+" dias · última "+fmtDate(e.ultPred)+" · próxima <b>"+fmtDate(nextPred(e))+"</b> ("+dueText(nextPred(e))+")</p>";
+   if(e.foto)body+='<img src="'+e.foto+'" alt="Foto do equipamento">';
+   if(!hist.length)body+="<p>Nenhum checklist concluído registrado ainda.</p>";
+   hist.forEach(function(h,i){
+     body+="<h3>Manutenção "+(i+1)+" — "+esc(h.tipo)+" · "+fmtDate(h.data)+"</h3><p>Técnico: "+esc(h.tecnico||"-")+"</p><ul>"+
+     h.itens.map(function(x){return "<li>["+esc(x.status)+"] "+esc(x.grupo)+" — "+esc(x.item)+"</li>"}).join("")+"</ul>";
+     var meds=Object.keys(h.medicoes||{});
+     if(meds.length)body+="<p><b>Medições:</b> "+esc(meds.map(function(m){return m+" = "+h.medicoes[m]}).join(" · "))+"</p>";
+     if(h.servicos)body+="<p><b>Serviços:</b> "+esc(h.servicos)+"</p>";
+     if(h.pendencias)body+="<p><b>Pendências:</b> "+esc(h.pendencias)+"</p>";
+     (h.fotos||[]).forEach(function(p){body+='<img src="'+p.data+'" alt="'+esc(p.name)+'"><p>'+esc(p.name)+"</p>"});
+   });
+   printHTML("Relatório de manutenção — "+e.codigo,body);
+ };
+ window.gerarPDFGeral=function(){
+   var body=equipments.slice().sort(function(a,b){return (statusOf(a).days==null?9999:statusOf(a).days)-(statusOf(b).days==null?9999:statusOf(b).days)}).map(function(e){
+     return "<h3>"+esc(e.codigo)+" · "+esc(TYPES[e.tipo].label)+" ["+esc(statusOf(e).label)+"]</h3><p>"+esc(e.cliente||"-")+" · "+esc(e.local)+
+     "<br>Preventiva a cada "+e.perPrev+" dias · próxima "+fmtDate(nextPrev(e))+" ("+dueText(nextPrev(e))+")"+
+     "<br>Preditiva a cada "+e.perPred+" dias · próxima "+fmtDate(nextPred(e))+" ("+dueText(nextPred(e))+")</p>";
+   }).join("");
+   printHTML("Relatório geral de manutenções",body||"<p>Nenhum equipamento cadastrado.</p>");
+ };
+})();
+</script>
+</body>
+</html>
